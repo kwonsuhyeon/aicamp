@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자기소개 웹페이지 실습 활동지 · AI 바이브코딩 캠프</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="book-web.css">
+<style>
+:root { --field-line: #b9c4d8; --ok: #1f9d6b; }
+.prompt { position: relative; margin: 12px 0 16px; padding: 16px 18px 16px; border: 1px solid var(--field-line); border-radius: 8px; background: #fbfcfe; font-size: var(--fs-box); line-height: 1.75; white-space: pre-wrap; }
+.prompt-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 18px 0 0; font-weight: 800; color: var(--navy); }
+.btn { border: 0; border-radius: 999px; background: var(--navy); color: #fff; font: inherit; font-size: 15px; font-weight: 700; padding: 8px 18px; cursor: pointer; white-space: nowrap; }
+.btn.line { background: var(--paper); color: var(--navy); border: 1px solid var(--navy); }
+.btn.cyan { background: var(--cyan); }
+.btn.done { background: var(--ok); }
+textarea, input[type=text] { width: 100%; border: 1px solid var(--field-line); border-radius: 8px; padding: 10px 12px; font: inherit; font-size: var(--fs-box); line-height: 1.6; color: var(--ink); background: var(--paper); resize: vertical; }
+textarea:focus, input[type=text]:focus { outline: 2px solid var(--cyan); outline-offset: 1px; }
+td small { display: block; color: var(--ink-soft); font-size: var(--fs-small); margin-bottom: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips label { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border: 1px solid var(--field-line); border-radius: 999px; cursor: pointer; font-size: var(--fs-box); }
+.chips input { accent-color: var(--blue); }
+.chips label:has(input:checked) { background: var(--tint); border-color: var(--blue); color: var(--navy); font-weight: 700; }
+.todo { list-style: none; padding: 0; margin: 0 0 12px; }
+.todo li { margin: 0 0 10px; }
+.todo label { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: start; cursor: pointer; }
+.todo input { width: 20px; height: 20px; margin-top: 5px; accent-color: var(--blue); }
+.todo b { color: var(--navy); }
+.todo q { display: block; quotes: none; color: var(--ink-soft); }
+.plan td.t { white-space: nowrap; color: var(--ink-soft); font-weight: 700; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 6px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid2 label { display: block; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+ol.run { margin: 0 0 12px; padding-left: 24px; }
+ol.run li { margin: 0 0 6px; }
+@media (max-width: 720px) { .grid2 { grid-template-columns: 1fr; } body.book th, body.book td { padding: 8px 8px; } body.book tbody th { white-space: normal; } }
+</style>
+</head>
+<body class="book">
+<header class="top"><a href="../">AI 바이브코딩 캠프 · 웹 자료</a></header>
+<main>
+
+  <div class="ch-band">
+    <div class="ch-pill"><small>4차시</small><b>실습</b></div>
+    <div class="ch-title">
+      <h1>AI 인터뷰로 자기소개 웹페이지 만들기</h1>
+      <p>AI와 대화하며 나의 강점과 경험을 정리하고, 브라우저에서 바로 열리는 HTML 파일 하나로 자기소개 웹페이지를 완성합니다.</p>
+    </div>
+  </div>
+
+  <p><b>준비물</b> 생성형 AI 서비스(Gemini, ChatGPT 등), 메모장, 웹 브라우저(Chrome, Edge 등)</p>
+  <p class="small">이 화면에 적은 내용은 지금 쓰는 브라우저에만 저장됩니다. 다른 곳으로 전송되지 않으므로, 맨 아래에서 복사하거나 파일로 저장해 카페에 올립니다. 전화번호, 이메일 주소, 집 주소 같은 연락처는 적지 않습니다.</p>
+
+  <div class="scroll-x">
+  <table class="plan">
+    <thead><tr><th style="width:150px">시간</th><th style="width:240px">단계</th><th>핵심 활동</th></tr></thead>
+    <tbody>
+      <tr><td class="t">00~15분 (15분)</td><th>STEP 1. AI 인터뷰 진행</th><td>AI에게 인터뷰어 역할을 맡기고 질문에 답하며 재료 모으기</td></tr>
+      <tr><td class="t">15~25분 (10분)</td><th>STEP 2. 기획안 확정</th><td>인터뷰 요약을 검토하고 웹페이지 구성과 디자인 분위기 정하기</td></tr>
+      <tr><td class="t">25~35분 (10분)</td><th>STEP 3. 웹페이지 초안 생성</th><td>HTML 파일 하나로 코드를 만들고 내 컴퓨터 브라우저로 열기</td></tr>
+      <tr><td class="t">35~47분 (12분)</td><th>STEP 4. 수정 미션</th><td>색상, 배치, 버튼 기능 가운데 두 가지 이상 고치기</td></tr>
+      <tr><td class="t">47~50분 (3분)</td><th>STEP 5. 점검과 공유</th><td>점검 항목을 확인하고 카페에 결과물 올리기</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <!-- STEP 1 -->
+  <div class="kk" id="s1">
+    <span class="no">1</span>
+    <h2>AI 인터뷰로 내 정보 모으기<small>STEP 1 · 15분</small></h2>
+  </div>
+
+  <p>코드를 바로 요청하면 AI가 지어낸 경력이나 어색한 문장으로 페이지를 채웁니다. 아래 프롬프트를 복사해 AI에게 입력하고, AI가 묻는 질문에 네 차례 솔직하게 답합니다.</p>
+
+  <div class="prompt-head"><span>AI 인터뷰 시작 프롬프트</span><button class="btn" data-copy="p1">복사</button></div>
+  <div class="prompt" id="p1">나를 소개하는 웹 페이지를 만들려고 합니다. 바로 코드를 작성하지 말고, 먼저 나에 대한 인터뷰를 진행해 주세요.
+
+[인터뷰 규칙]
+- 질문은 반드시 한 번에 하나씩만 해 주세요.
+- 총 4개의 질문으로 ① 나의 핵심 키워드와 강점, ② 주요 경험(프로젝트, 활동, 취미), ③ 앞으로의 목표, ④ 원하는 페이지 분위기를 차례대로 파악해 주세요.
+- 전화번호, 이메일 주소, 집 주소 같은 연락처는 묻지 마세요.
+- 모든 질문이 끝나면 웹 페이지에 들어갈 내용을 섹션별로 요약해서 보여 주세요.</div>
+
+  <!-- STEP 2 -->
+  <div class="kk" id="s2">
+    <span class="no">2</span>
+    <h2>내 웹페이지 기획안 정리하기<small>STEP 2 · 10분</small></h2>
+  </div>
+
+  <p>인터뷰가 끝나면 AI가 정리해 준 내용을 확인합니다. 과장되거나 어색한 문장은 내 말투로 고치고, 아래 표를 채워 웹페이지의 구성을 확정합니다.</p>
+
+  <div class="scroll-x">
+  <table>
+    <thead><tr><th style="width:210px">웹페이지 섹션</th><th>들어갈 핵심 내용 (직접 작성 또는 수정)</th></tr></thead>
+    <tbody>
+      <tr><th>1. 메인 타이틀 (Hero)</th><td><small>예: 별명 / 나를 한 줄로 표현하는 문장</small><textarea rows="2" data-k="hero"></textarea></td></tr>
+      <tr><th>2. 자기소개 (About)</th><td><small>예: 나의 강점 2~3가지, 관심 분야</small><textarea rows="3" data-k="about"></textarea></td></tr>
+      <tr><th>3. 주요 경험 (Experience)</th><td><small>예: 기억에 남는 활동, 프로젝트, 취미 2~3개</small><textarea rows="3" data-k="exp"></textarea></td></tr>
+      <tr><th>4. 디자인 분위기 (Theme)</th><td><small>아래 키워드 가운데 2개 선택</small>
+        <div class="chips" id="theme">
+          <label><input type="checkbox" data-k="th1" value="미니멀">미니멀</label>
+          <label><input type="checkbox" data-k="th2" value="다크 모드">다크 모드</label>
+          <label><input type="checkbox" data-k="th3" value="따뜻한 파스텔">따뜻한 파스텔</label>
+          <label><input type="checkbox" data-k="th4" value="비비드/포인트 컬러">비비드/포인트 컬러</label>
+          <label><input type="checkbox" data-k="th5" value="카드형 레이아웃">카드형 레이아웃</label>
+        </div></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="kk" id="s3">
+    <span class="no">3</span>
+    <h2>HTML 파일 하나로 만들고 실행하기<small>STEP 3 · 10분</small></h2>
+  </div>
+
+  <p>확정한 기획안으로 실제로 동작하는 웹페이지 코드를 만듭니다. 아래 프롬프트에는 STEP 2에 적은 내용이 자동으로 들어갑니다. 복사해 AI에게 보냅니다.</p>
+
+  <div class="prompt-head"><span>단일 HTML 생성 프롬프트</span><button class="btn" data-copy="p2">복사</button></div>
+  <div class="prompt" id="p2"></div>
+
+  <div class="panel blue">
+    <h4><span class="badge navy">방법</span>내 컴퓨터에서 실행하기</h4>
+    <ol class="run">
+      <li>AI가 만든 코드 위쪽의 코드 복사 버튼을 누릅니다.</li>
+      <li>메모장을 열고 복사한 코드를 붙여 넣습니다.</li>
+      <li>[파일] → [다른 이름으로 저장]을 누르고, 파일 이름을 index.html(파일 형식: 모든 파일)로 저장합니다. 저장한 파일을 두 번 눌러 브라우저로 엽니다.</li>
+    </ol>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="kk" id="s4">
+    <span class="no">4</span>
+    <h2>단계별 수정 미션<small>STEP 4 · 12분</small></h2>
+  </div>
+
+  <p>첫 화면이 브라우저에 나왔다면 AI에게 고칠 곳을 요청합니다. 아래 미션 가운데 두 가지 이상을 골라 실행하고, 코드를 덮어쓴 뒤 브라우저에서 새로 고침(F5)으로 달라진 점을 확인합니다. 실행한 미션에 표시합니다.</p>
+
+  <ul class="todo">
+    <li><label><input type="checkbox" data-k="m1"><span><b>미션 1. 디자인과 색 바꾸기 (기초)</b><q>"전체 배경색을 차분한 네이비 톤으로 바꾸고, 강조 색상은 민트색으로 수정해 줘. 글자가 잘 읽히도록 대비를 맞춰 줘."</q></span></label></li>
+    <li><label><input type="checkbox" data-k="m2"><span><b>미션 2. 움직임 추가 (중급)</b><q>"주요 경험 카드에 마우스를 올렸을 때 카드가 살짝 위로 떠오르면서 그림자가 생기는 애니메이션 효과를 추가해 줘."</q></span></label></li>
+    <li><label><input type="checkbox" data-k="m3"><span><b>미션 3. 버튼 기능 추가 (도전)</b><q>"화면 위쪽에 '색 바꾸기' 버튼을 만들고, 누를 때마다 배경색이 다른 색으로 바뀌게 해 줘."</q></span></label></li>
+  </ul>
+
+  <!-- STEP 5 -->
+  <div class="kk" id="s5">
+    <span class="no">5</span>
+    <h2>점검하고 카페에 올리기<small>STEP 5 · 3분</small></h2>
+  </div>
+
+  <ul class="todo">
+    <li><label><input type="checkbox" data-k="c1"><span><b>[필수]</b> 브라우저에서 index.html 파일을 열었을 때 깨지는 부분 없이 화면이 나온다.</span></label></li>
+    <li><label><input type="checkbox" data-k="c2"><span><b>[필수]</b> AI가 지어낸 정보 없이 내 실제 이야기와 강점이 정확히 들어갔다.</span></label></li>
+    <li><label><input type="checkbox" data-k="c3"><span><b>[필수]</b> 브라우저 창을 좁혔을 때에도 글자나 카드가 화면 밖으로 잘리지 않는다.</span></label></li>
+    <li><label><input type="checkbox" data-k="c4"><span><b>[필수]</b> 전화번호, 이메일 주소, 집 주소, 다른 사람의 사진이 들어 있지 않다.</span></label></li>
+    <li><label><input type="checkbox" data-k="c5"><span><b>[선택]</b> STEP 4의 수정 미션을 두 가지 이상 적용했다.</span></label></li>
+  </ul>
+
+  <div class="panel">
+    <h4><span class="badge cyan">발표</span>발표와 카페 글에 쓸 내용</h4>
+    <div class="grid2">
+      <div><label for="nick">별명</label><input type="text" id="nick" data-k="nick" placeholder="카페 글에 적을 별명"></div>
+      <div><label for="url">배포한 주소 (있으면)</label><input type="text" id="url" data-k="url" placeholder="https://…"></div>
+      <div><label for="how">AI에게 어떻게 요청했는지</label><textarea id="how" rows="4" data-k="how"></textarea></div>
+      <div><label for="hard">어려운 점과 해결 방안</label><textarea id="hard" rows="4" data-k="hard"></textarea></div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="copyPost">카페에 올릴 글 복사</button>
+      <button class="btn cyan" id="saveCsv">엑셀 파일(CSV)로 저장</button>
+      <button class="btn line" id="reset">적은 내용 지우기</button>
+    </div>
+    <p class="small">복사한 글은 카페 글쓰기의 내용 칸에 붙여 넣습니다. 저장한 CSV 파일과 index.html 파일은 카페 글의 파일 버튼으로 함께 첨부합니다.</p>
+  </div>
+
+  <p><a class="back" href="../">첫 화면으로</a></p>
+</main>
+<button id="toTop" aria-label="맨 위로">↑</button>
+<script>
+const KEY = "aicamp-worksheet-v1";
+const state = JSON.parse(localStorage.getItem(KEY) || "{}");
+const fields = [...document.querySelectorAll("[data-k]")];
+const $ = id => document.getElementById(id);
+
+function val(k) { return (state[k] === true || state[k] === false) ? state[k] : (state[k] || ""); }
+function themes() { return fields.filter(f => f.closest("#theme") && f.checked).map(f => f.value); }
+function fill(k) { return String(val(k)).trim() || "[내용 입력]"; }
+
+function prompt2() {
+  return `아래 기획안을 바탕으로 나를 소개하는 웹 페이지를 만들어 주세요.
+
+[구현 조건]
+- 별도 설치 없이 실행되도록 CSS와 JavaScript를 모두 포함한 단일 HTML 파일 형태로 작성해 주세요.
+- 스마트폰과 PC 화면 모두에서 깔끔하게 보이는 반응형 디자인으로 만들어 주세요.
+- 가짜 예시 문구(Lorem ipsum) 없이 내가 제공한 내용만 사용해 주세요.
+- 전화번호, 이메일 주소 같은 연락처 칸은 만들지 마세요.
+
+[내 웹페이지 기획안]
+- 메인 타이틀: ${fill("hero")}
+- 자기소개: ${fill("about")}
+- 주요 경험: ${fill("exp")}
+- 디자인 분위기: ${themes().join(", ") || "[선택한 키워드 입력]"}`;
+}
+
+function render() { $("p2").textContent = prompt2(); }
+
+fields.forEach(f => {
+  if (f.type === "checkbox") f.checked = !!state[f.dataset.k]; else f.value = state[f.dataset.k] || "";
+  f.addEventListener("input", () => {
+    if (f.closest("#theme") && f.checked && themes().length > 2) { f.checked = false; alert("디자인 분위기는 2개까지 고릅니다."); }
+    state[f.dataset.k] = f.type === "checkbox" ? f.checked : f.value;
+    localStorage.setItem(KEY, JSON.stringify(state));
+    render();
+  });
+});
+render();
+
+function flash(btn, text) {
+  const old = btn.textContent; btn.textContent = text; btn.classList.add("done");
+  setTimeout(() => { btn.textContent = old; btn.classList.remove("done"); }, 1400);
+}
+async function copy(text, btn) {
+  try { await navigator.clipboard.writeText(text); }
+  catch (e) { const t = document.createElement("textarea"); t.value = text; document.body.append(t); t.select(); document.execCommand("copy"); t.remove(); }
+  flash(btn, "복사했습니다");
+}
+document.querySelectorAll("[data-copy]").forEach(b => b.onclick = () => copy($(b.dataset.copy).textContent, b));
+
+function missions() { return ["m1", "m2", "m3"].filter(k => state[k]).map(k => ({ m1: "미션 1 디자인과 색", m2: "미션 2 움직임", m3: "미션 3 버튼 기능" })[k]); }
+function checks() { return ["c1", "c2", "c3", "c4", "c5"].filter(k => state[k]).length; }
+function rows() {
+  return [
+    ["별명", val("nick")], ["배포한 주소", val("url")],
+    ["메인 타이틀", val("hero")], ["자기소개", val("about")], ["주요 경험", val("exp")],
+    ["디자인 분위기", themes().join(", ")], ["실행한 수정 미션", missions().join(", ")],
+    ["점검 항목 확인 개수", checks() + "개"],
+    ["AI에게 어떻게 요청했는지", val("how")], ["어려운 점과 해결 방안", val("hard")],
+  ];
+}
+$("copyPost").onclick = e => copy(rows().filter(r => String(r[1]).trim()).map(r => `■ ${r[0]}\n${r[1]}`).join("\n\n"), e.target);
+$("saveCsv").onclick = e => {
+  const q = v => '"' + String(v).replace(/"/g, '""') + '"';
+  const r = rows();
+  const csv = "﻿" + r.map(x => q(x[0])).join(",") + "\r\n" + r.map(x => q(x[1])).join(",") + "\r\n";
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+  a.download = "활동지_" + (String(val("nick")).trim() || "이름없음") + ".csv";
+  a.click(); URL.revokeObjectURL(a.href); flash(e.target, "저장했습니다");
+};
+$("reset").onclick = () => { if (confirm("이 화면에 적은 내용을 모두 지울까요?")) { localStorage.removeItem(KEY); location.reload(); } };
+
+const t = $("toTop");
+addEventListener("scroll", () => t.classList.toggle("show", scrollY > 600));
+t.onclick = () => scrollTo({ top: 0, behavior: "smooth" });
+</script>
+</body>
+</html>
