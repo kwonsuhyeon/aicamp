@@ -5,15 +5,110 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>생성형 AI 서비스와 모델 · AI 바이브코딩 캠프</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="book-web.css">
+<style>.asof{font-size:14px;color:var(--soft,#5d6470)}</style>
 </head>
-<body>
+<body class="book">
 <header class="top"><a href="../">AI 바이브코딩 캠프 · 웹 자료</a></header>
 <main>
-  <h1>생성형 AI 서비스와 모델</h1>
-  <p class="desc">지금 쓸 수 있는 생성형 AI 서비스와 모델 목록</p>
-  <p class="wait">준비 중입니다. 캠프 전에 내용이 올라옵니다.</p>
+
+  <div class="ch-band">
+    <div class="ch-pill"><small>본책</small><b>2장</b></div>
+    <div class="ch-title">
+      <h1>생성형 AI 서비스와 모델</h1>
+      <p>지금 쓸 수 있는 생성형 AI 서비스와 모델 목록</p>
+    </div>
+    <ul class="ch-list">
+      <li><a href="#s1"><span class="badge blue">1</span><span>ChatGPT</span></a></li>
+      <li><a href="#s2"><span class="badge blue">2</span><span>Gemini</span></a></li>
+      <li><a href="#s3"><span class="badge blue">3</span><span>NotebookLM</span></a></li>
+      <li><a href="#s4"><span class="badge blue">4</span><span>Claude Code</span></a></li>
+      <li><a href="#s5"><span class="badge blue">5</span><span>무료 계정과 유료 계정</span></a></li>
+    </ul>
+  </div>
+
+  <p>서비스 이름은 그대로여도 그 안에서 쓰는 모델은 자주 바뀝니다. 아래 목록은 <b>2026년 12월 14일</b>에 확인한 내용입니다.</p>
+
+  <div class="kk" id="s1">
+    <span class="no">1</span>
+    <h2>ChatGPT<small>OpenAI</small></h2>
+  </div>
+  <p>ChatGPT는 OpenAI가 개발한 대화형 생성형 AI 서비스입니다. 일상 언어로 질문하거나 작업을 요청하면 대화를 이어 가며 답을 만들고, 글쓰기·요약·코딩을 돕습니다. 2022년 11월 30일에 처음 공개되었습니다.</p>
+  <table>
+    <thead><tr><th style="width:140px">모델</th><th>쓰임</th></tr></thead>
+    <tbody>
+      <tr><th>Astra</th><td>여러 보고서 분석이나 여러 파일에 걸친 코드 디버깅처럼 난도 높은 프로젝트</td></tr>
+      <tr><th>Sol</th><td>속도와 추론 능력의 균형. 답을 얻기까지 여러 단계를 거쳐야 하는 질문</td></tr>
+      <tr><th>Terra</th><td>일상적인 업무를 위한 범용 모델. 요약 작성, 스크린샷 해석</td></tr>
+      <tr><th>Luna</th><td>일상적인 질문에 빠르게 답하도록 설계</td></tr>
+    </tbody>
+  </table>
+  <p><a href="https://chatgpt.com" target="_blank" rel="noopener">chatgpt.com</a></p>
+
+  <div class="kk" id="s2">
+    <span class="no">2</span>
+    <h2>Gemini<small>Google</small></h2>
+  </div>
+  <p>Gemini는 Google이 개발한 생성형 AI 서비스입니다. 텍스트, 음성, 이미지, 영상, 문서를 함께 이해하고 창작·분석·문제 해결을 돕습니다.</p>
+  <table>
+    <thead><tr><th style="width:200px">모델</th><th>쓰임</th></tr></thead>
+    <tbody>
+      <tr><th>4 Hydrogen</th><td>범용 주력 모델. 요약, 문서 작성, 브레인스토밍, 멀티모달 분석 같은 일상적인 작업</td></tr>
+      <tr><th>4 Argon / 4 Carbon</th><td>고성능 추론 모델. 복잡한 코딩, 데이터 분석, 여러 단계로 이어지는 작업 (유료 플랜)</td></tr>
+      <tr><th>Deep Think</th><td>심화 추론 기능. 어려운 수학·논리·과학·코딩 문제를 단계적으로 풀 때</td></tr>
+    </tbody>
+  </table>
+  <p>개발자용 API와 Google AI Studio에서는 Flash-Lite, Flash, Pro라는 이름을 함께 씁니다.</p>
+  <p><a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a> · 출처: <a href="https://support.google.com/googleone/answer/18648722?hl=ko" target="_blank" rel="noopener">Google One 도움말</a></p>
+
+  <div class="kk" id="s3">
+    <span class="no">3</span>
+    <h2>NotebookLM<small>Google</small></h2>
+  </div>
+  <p>NotebookLM은 내가 올린 자료 안에서 답하는 서비스입니다. 교재, 필기, PDF를 올리고 그 내용으로 질문합니다. 화면 안내 문구 기준으로 소스를 50개까지 올릴 수 있습니다.</p>
+  <div class="panel blue">
+    <h4><span class="badge navy">활용 예</span>시험 준비</h4>
+    <p>자격증 시험 범위 자료를 올리고 요약과 예상 문제를 요청합니다.</p>
+  </div>
+  <p><a href="https://notebooklm.google.com" target="_blank" rel="noopener">notebooklm.google.com</a></p>
+
+  <div class="kk" id="s4">
+    <span class="no">4</span>
+    <h2>Claude Code<small>Anthropic</small></h2>
+  </div>
+  <p>Claude Code는 내 PC에서 파일을 직접 읽고 고치며 작업하는 코딩용 에이전트 도구입니다. 캠프에서는 강사가 시연으로 보여 줍니다. 강사는 구현 작업 대부분을 Claude Code로, 글쓰기와 일상적인 업무를 ChatGPT로 합니다.</p>
+
+  <div class="kk" id="s5">
+    <span class="no">5</span>
+    <h2>무료 계정과 유료 계정<small>캠프에서는 무료 계정 사용</small></h2>
+  </div>
+  <table>
+    <thead><tr><th style="width:140px">서비스</th><th>무료 계정에서 알아 둘 점</th></tr></thead>
+    <tbody>
+      <tr><th>ChatGPT</th><td>스킬은 유료 계정에서 추가하고 직접 만들 수 있음. 사진 올리기 횟수에 제한이 있어 꼭 필요할 때만 올리기</td></tr>
+      <tr><th>Gemini</th><td>스킬을 무료 계정에서도 쓸 수 있음. 학교 계정에서는 쓸 수 없음</td></tr>
+    </tbody>
+  </table>
+  <div class="panel rose">
+    <h4><span class="badge">주의</span>한도에 도달했을 때</h4>
+    <ul>
+      <li>무료 계정은 한도에 도달했다는 메시지가 나오면 일정 시간 기다린 뒤 다시 쓸 수 있습니다.</li>
+      <li>대화가 가득 찼다는 안내가 나오면 새 채팅을 열어 이어서 시작합니다.</li>
+    </ul>
+  </div>
+  <div class="takeaway">
+    <span class="badge navy">핵심</span>
+    <p>모델 이름과 무료 사용 범위는 자주 바뀝니다. 쓰기 전에 서비스 화면에서 지금의 모델과 한도를 확인합니다.</p>
+  </div>
+
   <p><a class="back" href="../">첫 화면으로</a></p>
 </main>
+<button id="toTop" aria-label="맨 위로">↑</button>
+<script>
+const t = document.getElementById("toTop");
+addEventListener("scroll", () => t.classList.toggle("show", scrollY > 600));
+t.onclick = () => scrollTo({ top: 0, behavior: "smooth" });
+</script>
 </body>
 </html>

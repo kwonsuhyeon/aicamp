@@ -1,0 +1,96 @@
+/* 책자(생성형 AI 기초)와 같은 모양의 웹 자료용 스타일.
+   색과 요소 이름은 책자\book.css를 따르고, 크기만 화면에 맞게 px로 바꿈. */
+:root {
+  --navy: #19396b; --blue: #4e87c6; --cyan: #00bbd6;
+  --tint: #e8edfc; --tint-2: #ecf0f9; --cyan-tint: #e8f5f9;
+  --rose: #ee6f7c; --rose-tint: #ffded9;
+  --ink: #221f1f; --ink-soft: #5d6470; --paper: #ffffff; --desk: #dfe3ea;
+  --rule: #d5d9e0; --code-line: #b9c4d8; --table-line: #c9d3e6;
+  --sheet-w: 1280px; --sheet-pad: 56px; --sheet-pad-m: 20px;
+  --fig-w: 920px; --radius: 10px; --top-btn: 46px;
+  --fs-body: 17px; --fs-box: 16px; --fs-small: 14px;
+}
+body.book { background: var(--desk); font-size: var(--fs-body); line-height: 1.85; word-break: keep-all; overflow-wrap: break-word; }
+body.book main { max-width: var(--sheet-w); margin: 28px auto 60px; padding: 0 var(--sheet-pad) 48px; background: var(--paper); box-shadow: 0 2px 14px rgba(20, 40, 80, .18); }
+body.book p { margin: 0 0 12px; }
+body.book a { color: var(--blue); }
+
+/* 장을 여는 띠 */
+.ch-band { margin: 0 calc(-1 * var(--sheet-pad)) 34px; padding: 44px 24px 32px; background: var(--tint-2); text-align: center; }
+.ch-pill { position: relative; z-index: 1; display: inline-grid; justify-items: center; background: var(--blue); color: #fff; font-weight: 800; padding: 14px 18px 13px; border-radius: 999px; line-height: 1; margin-bottom: -30px; }
+.ch-pill small { font-size: 13px; padding-bottom: 6px; margin-bottom: 6px; border-bottom: 1px solid rgba(255, 255, 255, .7); }
+.ch-pill b { font-size: 26px; }
+.ch-title { max-width: 760px; margin: 0 auto; background: var(--paper); border-top: 3px solid var(--blue); border-bottom: 1px solid var(--blue); padding: 46px 20px 22px; }
+.ch-title h1 { margin: 0; font-size: 34px; font-weight: 800; color: var(--navy); line-height: 1.3; }
+.ch-title p { margin: 8px 0 0; font-size: var(--fs-box); color: var(--ink-soft); }
+.ch-list { list-style: none; padding: 0; margin: 22px auto 0; display: inline-block; text-align: left; font-size: var(--fs-box); }
+.ch-list li { margin: 0 0 6px; }
+.ch-list a { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; color: var(--ink); text-decoration: none; }
+.ch-list .badge { margin: 0; min-width: 34px; text-align: center; }
+
+/* 꼭지 제목 */
+.kk { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: start; margin: 54px 0 20px; scroll-margin-top: 16px; }
+.kk .no { position: relative; background: var(--blue); color: #fff; font-weight: 800; font-size: 20px; line-height: 1; padding: 9px 12px; border-radius: 10px; margin-top: 3px; }
+.kk .no::after { content: ""; position: absolute; left: 10px; bottom: -8px; border: 5px solid transparent; border-top-color: var(--blue); border-left-color: var(--blue); }
+.kk h2 { margin: 0; font-size: 26px; font-weight: 800; color: var(--blue); line-height: 1.35; }
+.kk h2 small { display: block; font-size: 18px; color: var(--navy); font-weight: 800; margin-top: 6px; }
+
+/* 배지 */
+.badge { display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: 14px; font-weight: 700; line-height: 1.15; color: #fff; background: var(--rose); white-space: nowrap; }
+.badge.navy { background: var(--navy); }
+.badge.blue { background: var(--blue); }
+.badge.cyan { background: var(--cyan); }
+
+/* 단계 */
+.step { margin: 30px 0 0; padding-top: 22px; border-top: 1px solid var(--rule); }
+.step h4 { margin: 0 0 8px; font-size: 19px; font-weight: 800; color: var(--cyan); display: flex; align-items: center; gap: 10px; line-height: 1.35; }
+.step p { font-size: var(--fs-box); line-height: 1.75; }
+
+/* 옅은 배경 판 */
+.panel { background: var(--cyan-tint); padding: 20px 24px; margin: 26px 0; font-size: var(--fs-box); line-height: 1.75; }
+.panel h4 { margin: 0 0 10px; font-size: 19px; font-weight: 800; color: var(--navy); display: flex; align-items: center; gap: 10px; }
+.panel h4 .badge { border-radius: 6px; font-size: 15px; }
+.panel > :last-child { margin-bottom: 0; }
+.panel.blue { background: var(--tint); }
+.panel.rose { background: var(--rose-tint); }
+.panel .ask { background: var(--paper); border: 1px solid var(--code-line); border-radius: 8px; padding: 12px 16px; font-weight: 700; color: var(--navy); }
+.panel figure img { background: var(--paper); }
+.panel ol, .panel ul { margin: 0 0 12px; padding-left: 24px; }
+.panel li { margin: 0 0 6px; }
+
+/* 요약 띠 */
+.takeaway { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: start; margin: 30px 0; }
+.takeaway .badge { margin-top: 5px; }
+.takeaway p { margin: 0; color: var(--navy); font-weight: 700; }
+
+/* 표 */
+body.book table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: var(--fs-box); line-height: 1.6; }
+body.book th, body.book td { border-bottom: 1px solid var(--table-line); padding: 10px 14px; vertical-align: middle; text-align: left; }
+body.book thead th { background: var(--navy); color: #fff; font-weight: 700; border-bottom: 0; }
+body.book tbody th { background: var(--tint-2); color: var(--navy); font-weight: 700; white-space: nowrap; }
+.scroll-x { overflow-x: auto; }
+
+/* 그림 */
+figure { margin: 14px auto 6px; max-width: var(--fig-w); }
+figure img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: var(--radius); }
+figcaption { font-size: var(--fs-small); color: var(--ink-soft); text-align: center; margin-top: 6px; }
+
+/* 코드 상자 */
+pre.code { margin: 12px 0 16px; padding: 14px 18px; border: 1px solid var(--code-line); border-radius: 8px; background: #fbfcfe; font-family: Consolas, "D2Coding", monospace; font-size: 15px; line-height: 1.7; white-space: pre; overflow-x: auto; }
+pre.code i { font-style: normal; font-family: Pretendard, sans-serif; color: var(--ink-soft); font-size: .92em; }
+code { font-family: Consolas, monospace; background: var(--tint-2); border-radius: 4px; padding: 1px 6px; color: var(--navy); }
+
+.small { font-size: var(--fs-small); color: var(--ink-soft); }
+.back { display: inline-block; margin-top: 26px; }
+
+#toTop { position: fixed; right: 20px; bottom: 20px; width: var(--top-btn); height: var(--top-btn); border-radius: 50%; border: 0; background: #111; color: #fff; font-size: 20px; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .25s; }
+#toTop.show { opacity: 1; pointer-events: auto; }
+
+@media (max-width: 720px) {
+  :root { --sheet-pad: var(--sheet-pad-m); --fs-body: 16px; --fs-box: 15px; }
+  body.book main { margin: 0 auto; box-shadow: none; }
+  .ch-title h1 { font-size: 26px; }
+  .kk h2 { font-size: 22px; }
+  .kk h2 small { font-size: 16px; }
+  .kk { margin-top: 42px; }
+}

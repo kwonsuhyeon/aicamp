@@ -5,15 +5,66 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이용 조건과 설정 · AI 바이브코딩 캠프</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="book-web.css">
+<style>.asof{font-size:14px;color:var(--soft,#5d6470)}</style>
 </head>
-<body>
+<body class="book">
 <header class="top"><a href="../">AI 바이브코딩 캠프 · 웹 자료</a></header>
 <main>
-  <h1>이용 조건과 설정</h1>
-  <p class="desc">서비스별 사용 가능 나이와 이용 조건, 입력한 내용을 학습에 쓰지 않게 하는 설정</p>
-  <p class="wait">준비 중입니다. 캠프 전에 내용이 올라옵니다.</p>
+
+  <div class="ch-band">
+    <div class="ch-pill"><small>본책</small><b>3장</b></div>
+    <div class="ch-title">
+      <h1>이용 조건과 설정</h1>
+      <p>입력한 내용을 학습에 쓰지 않게 하는 설정</p>
+    </div>
+    <ul class="ch-list">
+      <li><a href="#s1"><span class="badge blue">1</span><span>ChatGPT: 모델 개선 끄기</span></a></li>
+      <li><a href="#s2"><span class="badge blue">2</span><span>Gemini: 기록 사용 중지</span></a></li>
+    </ul>
+  </div>
+
+  <p>생성형 AI 서비스는 내가 입력한 대화를 모델을 개선하는 데 쓸 수 있습니다. 설정에서 이를 끌 수 있습니다. 화면은 <b>2026년 12월 14일</b>에 확인한 것이며, 메뉴 이름과 위치는 바뀔 수 있습니다.</p>
+
+  <div class="kk" id="s1">
+    <span class="no">1</span>
+    <h2>ChatGPT<small>모델 개선을 위한 데이터 학습 허용 끄기</small></h2>
+  </div>
+  <p><b>① 왼쪽 아래 내 이름을 누르고 설정을 고릅니다.</b></p>
+  <figure><a href="img/gpt-1.png" target="_blank"><img src="img/gpt-1.png" alt="ChatGPT 왼쪽 아래 내 이름 → 설정" loading="lazy"></a><figcaption>ChatGPT 왼쪽 아래 내 이름 → 설정</figcaption></figure>
+  <p><b>② 데이터 관리에서 '모델 개선을 위한 데이터 학습 허용'을 끕니다.</b></p>
+  <figure><a href="img/gpt-2.png" target="_blank"><img src="img/gpt-2.png" alt="데이터 관리 → 모델 개선을 위한 데이터 학습 허용" loading="lazy"></a><figcaption>데이터 관리 → 모델 개선을 위한 데이터 학습 허용</figcaption></figure>
+
+  <div class="kk" id="s2">
+    <span class="no">2</span>
+    <h2>Gemini<small>Gemini 기록 사용 중지</small></h2>
+  </div>
+  <p><b>① Google 계정으로 로그인한 첫 화면에서 시작합니다.</b></p>
+  <figure><a href="img/gem-1.png" target="_blank"><img src="img/gem-1.png" alt="Gemini 첫 화면" loading="lazy"></a><figcaption>Gemini 첫 화면</figcaption></figure>
+  <p><b>② 왼쪽 아래 설정을 누르고 Gemini 기록을 고릅니다.</b></p>
+  <figure><a href="img/gem-2.png" target="_blank"><img src="img/gem-2.png" alt="설정 → Gemini 기록" loading="lazy"></a><figcaption>설정 → Gemini 기록</figcaption></figure>
+  <p><b>③ Gemini 기록에서 '사용'을 누르고 사용 중지를 고릅니다.</b></p>
+  <figure><a href="img/gem-3.png" target="_blank"><img src="img/gem-3.png" alt="Gemini 기록 → 사용 → 사용 중지" loading="lazy"></a><figcaption>Gemini 기록 → 사용 → 사용 중지</figcaption></figure>
+  <p><b>④ 안내 창에서 사용 중지를 누릅니다.</b></p>
+  <figure><a href="img/gem-4.png" target="_blank"><img src="img/gem-4.png" alt="안내 문구: 향후 채팅은 생성형 AI 모델을 학습시키는 데 사용되지 않습니다" loading="lazy"></a><figcaption>안내 문구: 향후 채팅은 생성형 AI 모델을 학습시키는 데 사용되지 않습니다</figcaption></figure>
+
+  <div class="panel rose">
+    <h4><span class="badge">주의</span>설정을 꺼도 넣지 않을 것</h4>
+    <p>설정을 껐더라도 이름, 전화번호, 주소, 학번처럼 누구인지 알 수 있는 정보와 다른 사람의 정보는 입력하지 않습니다.</p>
+  </div>
+  <div class="takeaway">
+    <span class="badge navy">핵심</span>
+    <p>가입한 뒤 먼저 학습 관련 설정을 확인합니다. 입력하기 전에는 누구의 정보인지 살핍니다.</p>
+  </div>
+
   <p><a class="back" href="../">첫 화면으로</a></p>
 </main>
+<button id="toTop" aria-label="맨 위로">↑</button>
+<script>
+const t = document.getElementById("toTop");
+addEventListener("scroll", () => t.classList.toggle("show", scrollY > 600));
+t.onclick = () => scrollTo({ top: 0, behavior: "smooth" });
+</script>
 </body>
 </html>
