@@ -5,15 +5,98 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>웹앱 제작 도구 · AI 바이브코딩 캠프</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="book-web.css">
+<style>.asof{font-size:14px;color:var(--soft,#5d6470)}</style>
 </head>
-<body>
+<body class="book">
 <header class="top"><a href="../">AI 바이브코딩 캠프 · 웹 자료</a></header>
 <main>
-  <h1>웹앱 제작 도구</h1>
-  <p class="desc">지금 웹앱을 만들 수 있는 AI 도구와 사용 방법, 만든 파일을 저장하고 여는 방법</p>
-  <p class="wait">준비 중입니다. 캠프 전에 내용이 올라옵니다.</p>
+
+  <div class="ch-band">
+    <div class="ch-pill"><small>본책</small><b>5장</b></div>
+    <div class="ch-title">
+      <h1>웹앱 제작 도구</h1>
+      <p>지금 웹앱을 만들 수 있는 AI 도구와 사용 방법, 만든 파일을 저장하고 여는 방법</p>
+    </div>
+    <ul class="ch-list">
+      <li><a href="#s1"><span class="badge blue">1</span><span>웹앱을 만들 수 있는 AI 도구</span></a></li>
+      <li><a href="#s2"><span class="badge blue">2</span><span>요청하고 화면으로 확인하기</span></a></li>
+      <li><a href="#s3"><span class="badge blue">3</span><span>만든 파일을 저장하고 열기</span></a></li>
+      <li><a href="#s4"><span class="badge blue">4</span><span>더 보기</span></a></li>
+    </ul>
+  </div>
+
+  <p>화면은 <b>2026년 12월 15일</b>에 ChatGPT 무료 계정에서 확인한 것입니다. 버튼의 이름과 위치는 바뀔 수 있습니다.</p>
+
+  <div class="kk" id="s1">
+    <span class="no">1</span>
+    <h2>웹앱을 만들 수 있는 AI 도구<small>캠프에서 쓰는 두 가지</small></h2>
+  </div>
+  <table>
+    <thead><tr><th style="width:140px">도구</th><th>주소</th><th>캠프에서 쓰는 곳</th></tr></thead>
+    <tbody>
+      <tr><th>ChatGPT</th><td><a href="https://chatgpt.com" target="_blank" rel="noopener">chatgpt.com</a></td><td>팀 프로젝트 웹앱 제작</td></tr>
+      <tr><th>Gemini</th><td><a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a></td><td>자기소개 웹앱 제작, 팀 프로젝트 웹앱 제작</td></tr>
+    </tbody>
+  </table>
+  <p>두 도구 모두 만들고 싶은 것을 말로 설명하면 HTML 파일을 만들어 줍니다. 설치할 것은 없고 브라우저만 있으면 됩니다.</p>
+
+  <div class="kk" id="s2">
+    <span class="no">2</span>
+    <h2>요청하고 화면으로 확인하기<small>대화 옆에 나오는 미리보기</small></h2>
+  </div>
+  <p><b>① 만들 것을 설명하고 끝에 파일 형식을 적습니다.</b></p>
+  <div class="panel blue">
+    <h4><span class="badge navy">요청 예</span>파일 형식을 적는 문장</h4>
+    <p class="ask">HTML 파일 하나에 CSS와 JS를 함께 써 줘.</p>
+  </div>
+  <p><b>② 대화 옆에 나온 화면에서 버튼을 직접 눌러 봅니다.</b></p>
+  <figure><a href="img/01-preview.png" target="_blank"><img src="img/01-preview.png" alt="왼쪽은 대화, 오른쪽은 만든 웹앱의 미리보기" loading="lazy"></a><figcaption>왼쪽은 대화, 오른쪽은 만든 웹앱의 미리보기</figcaption></figure>
+  <p><b>③ 고칠 곳이 보이면 같은 대화에서 이어서 요청합니다.</b> 어디를, 지금 어떤 상태인지, 어떻게 바꿀지를 적습니다.</p>
+
+  <div class="kk" id="s3">
+    <span class="no">3</span>
+    <h2>만든 파일을 저장하고 열기<small>내 컴퓨터에 HTML 파일로</small></h2>
+  </div>
+  <p><b>① 미리보기 오른쪽 위의 내려받기 버튼이나 답변에 있는 파일을 눌러 HTML 파일을 내려받습니다.</b></p>
+  <figure><a href="img/02-download.png" target="_blank"><img src="img/02-download.png" alt="미리보기 오른쪽 위 내려받기 버튼, 답변 안의 HTML 파일" loading="lazy"></a><figcaption>미리보기 오른쪽 위 내려받기 버튼, 답변 안의 HTML 파일</figcaption></figure>
+  <p><b>② 내려받은 파일을 더블클릭합니다.</b> 크롬이나 엣지 브라우저에서 바로 열립니다.</p>
+  <p><b>③ 주소창을 확인합니다.</b> <code>file:///C:/Users/…/index.html</code>처럼 내 컴퓨터 안의 위치가 나옵니다. 이 주소는 내 컴퓨터에서만 통하므로 친구에게 보내도 열리지 않습니다.</p>
+  <div class="panel blue">
+    <h4><span class="badge navy">알아 두기</span>잘 동작하는 상태를 저장해 두기</h4>
+    <ul>
+      <li>고친 뒤 화면이 깨지거나 기능이 작동하지 않으면 저장해 둔 파일로 돌아가 다시 시도합니다.</li>
+      <li>파일 이름을 <code>index_1.html</code>, <code>index_2.html</code>처럼 바꿔 가며 저장하면 돌아가기 쉽습니다.</li>
+      <li>대화가 가득 찼다는 안내가 나오면 새 채팅을 열고 저장해 둔 HTML 파일을 첨부해 이어서 요청합니다.</li>
+    </ul>
+  </div>
+  <div class="panel rose">
+    <h4><span class="badge">주의</span>미리보기와 내려받은 파일은 따로 확인</h4>
+    <p>미리보기에서 잘 되던 화면도 내려받은 파일에서 한 번 더 열어 버튼을 눌러 봅니다.</p>
+  </div>
+
+  <div class="kk" id="s4">
+    <span class="no">4</span>
+    <h2>더 보기<small>이어지는 웹 자료</small></h2>
+  </div>
+  <ul>
+    <li><a href="../deploy/">배포 방법</a>: 만든 HTML 파일을 다른 사람도 볼 수 있는 주소로 올리기</li>
+    <li><a href="../teamcase/">(사례) 팀 나누기 웹앱</a>: 요청하고, 써 보고, 고쳐 간 과정</li>
+    <li><a href="../example/">(실습) 자기소개 웹페이지</a>: Gemini와 대화하며 만든 사례</li>
+  </ul>
+  <div class="takeaway">
+    <span class="badge navy">핵심</span>
+    <p>만들 것은 구체적으로 설명하고, 고칠 곳은 하나씩 정확하게 말하고, 결과는 직접 실행해서 확인합니다.</p>
+  </div>
+
   <p><a class="back" href="../">첫 화면으로</a></p>
 </main>
+<button id="toTop" aria-label="맨 위로">↑</button>
+<script>
+const t = document.getElementById("toTop");
+addEventListener("scroll", () => t.classList.toggle("show", scrollY > 600));
+t.onclick = () => scrollTo({ top: 0, behavior: "smooth" });
+</script>
 </body>
 </html>
