@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>(실습) 자기소개 웹페이지 · AI 바이브코딩 캠프</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="book-web.css">
+<style>
+:root { --me-bg: #19396b; --ai-bg: #f3f5f9; --chat-w: 860px; --frame-h: 640px; }
+.chat { max-width: var(--chat-w); margin: 18px auto 8px; display: flex; flex-direction: column; gap: 14px; }
+.msg { max-width: 82%; padding: 12px 18px; border-radius: 16px; font-size: var(--fs-box); line-height: 1.7; white-space: pre-line; }
+.msg.me { align-self: flex-end; background: var(--me-bg); color: #fff; border-bottom-right-radius: 4px; }
+.msg.ai { align-self: flex-start; background: var(--ai-bg); color: var(--ink); border-bottom-left-radius: 4px; }
+.msg .who { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; opacity: .75; }
+.msg b.q { display: inline-block; margin-top: 6px; color: var(--blue); }
+.msg.ai h5 { margin: 12px 0 2px; font-size: var(--fs-box); color: var(--navy); }
+.msg.ai ul, .msg.ai ol { margin: 0; padding-left: 22px; white-space: normal; }
+.frame { border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; margin: 14px 0 6px; }
+.frame iframe { display: block; width: 100%; height: var(--frame-h); border: 0; }
+.btn { display: inline-block; border-radius: 999px; background: var(--navy); color: #fff !important; font-size: 15px; font-weight: 700; padding: 8px 18px; text-decoration: none; }
+.btn.line { background: var(--paper); color: var(--navy) !important; border: 1px solid var(--navy); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+@media (max-width: 720px) { .msg { max-width: 94%; } :root { --frame-h: 520px; } }
+</style>
+</head>
+<body class="book">
+<header class="top"><a href="../">AI 바이브코딩 캠프 · 웹 자료</a></header>
+<main>
+
+  <div class="ch-band">
+    <div class="ch-pill"><small>4차시</small><b>사례</b></div>
+    <div class="ch-title">
+      <h1>(실습) 자기소개 웹페이지</h1>
+      <p>강사가 Gemini와 인터뷰하고, 기획안을 확인하고, HTML 파일 하나로 웹페이지를 만든 과정</p>
+    </div>
+    <ul class="ch-list">
+      <li><a href="#s1"><span class="badge blue">1</span><span>AI 인터뷰</span></a></li>
+      <li><a href="#s2"><span class="badge blue">2</span><span>AI가 정리한 기획안</span></a></li>
+      <li><a href="#s3"><span class="badge blue">3</span><span>코드 요청과 완성한 화면</span></a></li>
+    </ul>
+  </div>
+
+  <p>강사가 Gemini로 실습 활동지의 순서를 먼저 따라 해 본 기록입니다. 대화는 실제로 주고받은 내용이고, AI의 긴 답은 질문 부분만 남겼습니다.</p>
+  <div class="actions">
+    <a class="btn" href="../worksheet/">실습 활동지 열기</a>
+    <a class="btn line" href="result.html" target="_blank">완성한 화면 새 창으로 열기</a>
+  </div>
+
+  <div class="panel rose">
+    <h4><span class="badge">주의</span>이 사례와 여러분의 활동지가 다른 점</h4>
+    <p>이 사례에서는 AI가 연락처를 묻고, 강사는 회사 누리집 주소를 답했습니다. 여러분의 활동지에서는 연락처 질문을 뺐습니다. 전화번호, 이메일 주소, 집 주소는 적지 않습니다.</p>
+  </div>
+
+  <!-- 1 -->
+  <div class="kk" id="s1">
+    <span class="no">1</span>
+    <h2>AI 인터뷰<small>질문은 한 번에 하나씩</small></h2>
+  </div>
+
+  <div class="chat">
+    <div class="msg me"><span class="who">강사</span>나를 소개하는 웹 페이지를 만들려고 합니다. 바로 코드를 짜지 말고, 먼저 나에 대한 인터뷰를 진행해 주세요.
+
+[인터뷰 규칙]
+1. 질문은 한번에 하나씩만 해주세요.
+2. 총 5~6개의 질문을 통해 나의 핵심 강점, 주요 경험(프로젝트/활동), 관심사, 연락처, 그리고 원하는 페이지 분위기를 파악해 주세요.
+3. 인터뷰가 끝나면 웹 페이지에 들어갈 내용을 섹션별로 요약해 주세요.</div>
+
+    <div class="msg ai"><span class="who">Gemini</span>좋습니다. 멋진 자기소개 웹 페이지를 만들기 위해 인터뷰를 시작하겠습니다.
+<b class="q">질문 1 / 6</b>
+웹 페이지 방문자가 가장 먼저 보게 될 화면(Hero 섹션)에 들어갈 내용입니다. 본인을 한 줄로 표현하는 핵심 타이틀이나 직함, 그리고 가장 자신있는 핵심 강점은 무엇인가요?</div>
+
+    <div class="msg me"><span class="who">강사</span>buildwork대표, AI, 교육</div>
+
+    <div class="msg ai"><span class="who">Gemini</span><b class="q">질문 2 / 6</b>
+웹 페이지의 중심이 될 주요 경험에 대한 질문입니다. 지금까지 진행하셨던 프로젝트, 강의, 혹은 buildwork를 운영하며 거둔 성과 중 가장 대표적으로 내세우고 싶은 경험 2~3가지를 알려주세요.</div>
+
+    <div class="msg me"><span class="who">강사</span>1. AI디지털 교육자료 효용성 및 활용 방안 데이터 총괄 책임
+2. AI 기반 NCS 개발 개선 자문위원 참석
+3. 풀스택 개발자 양성과정 직업훈련교사</div>
+
+    <div class="msg ai"><span class="who">Gemini</span><b class="q">질문 3 / 5</b>
+최근 가장 몰두하고 계신 관심사나 탐구 중인 주제, 혹은 교육/AI 분야에서 개인적으로 중요하게 생각하는 철학(가치관)이 있다면 무엇인가요?</div>
+
+    <div class="msg me"><span class="who">강사</span>성장, 발전, 개발</div>
+
+    <div class="msg ai"><span class="who">Gemini</span><b class="q">질문 4 / 5</b>
+웹 페이지 방문자들이 협업 제안이나 강연/자문 문의를 남길 수 있도록 페이지에 기재할 연락처를 알려주세요. (공개하고 싶지 않은 항목은 '제외'라고 적어주셔도 됩니다.)</div>
+
+    <div class="msg me"><span class="who">강사</span>buildwork.kr</div>
+
+    <div class="msg ai"><span class="who">Gemini</span><b class="q">질문 5 / 5</b>
+웹 페이지의 전체적인 인상과 디자인 방향을 잡기 위한 질문입니다. 원하시는 웹 페이지의 분위기(톤앤매너)와 선호하는 색상 스타일은 무엇인가요? (예: 깔끔하고 전문적인 화이트/블루 톤, 세련되고 미래지향적인 다크 모드, 따뜻하고 신뢰감을 주는 베이지 톤 등)</div>
+
+    <div class="msg me"><span class="who">강사</span>깔끔하고 전문적인 화이트/블루 톤</div>
+  </div>
+
+  <div class="panel blue">
+    <h4><span class="badge navy">살펴보기</span>인터뷰에서 볼 점</h4>
+    <ul>
+      <li>짧은 단어 몇 개로 답해도 AI가 문장으로 풀어 줍니다.</li>
+      <li>AI는 처음에 질문을 6개라고 했다가 중간에 5개로 바꾸었습니다. AI가 정한 순서도 달라질 수 있습니다.</li>
+      <li>연락처 질문에는 '제외'라고 답할 수 있습니다.</li>
+    </ul>
+  </div>
+
+  <div class="panel rose">
+    <h4><span class="badge">주의</span>답은 최대한 자세하게 적습니다</h4>
+    <p>이 사례는 예시여서 짧게 답했습니다. 내용이 충실한 웹페이지를 만들려면 질문마다 최대한 자세하게 답합니다. 무엇을 했는지, 왜 했는지, 어떤 결과가 있었는지를 적을수록 AI가 지어내는 내용이 줄어듭니다.</p>
+  </div>
+
+  <!-- 2 -->
+  <div class="kk" id="s2">
+    <span class="no">2</span>
+    <h2>AI가 정리한 기획안<small>인터뷰가 끝난 뒤의 요약</small></h2>
+  </div>
+
+  <div class="chat">
+    <div class="msg ai"><span class="who">Gemini</span>약속드린 대로, 웹 페이지에 들어갈 내용을 섹션별로 요약하여 정리해 드립니다.
+<h5>1. 전체 컨셉 및 디자인</h5><ul><li>분위기: 신뢰감 있고 깔끔하며 전문적인 비즈니스 톤</li><li>컬러 팔레트: 깨끗한 화이트 배경에 딥 블루/로열 블루 포인트 컬러 조합</li></ul><h5>2. Hero 섹션 (메인 첫 화면)</h5><ul><li>핵심 타이틀: AI와 교육의 미래를 설계하는 buildwork 대표</li><li>핵심 역량 태그: #AI #교육 #데이터총괄 #직업훈련</li><li>CTA(행동 유도) 버튼: 공식 사이트 방문하기 (buildwork.kr 연결)</li></ul><h5>3. About &amp; Philosophy 섹션 (소개 및 가치관)</h5><ul><li>핵심 키워드: 성장(Growth) · 발전(Progress) · 개발(Development)</li><li>메시지: AI 기술의 빠른 발전 속에서 실질적인 교육적 효용성을 찾아내고, 사람과 조직이 함께 성장할 수 있는 개발 생태계를 만들어가는 비전 제시</li></ul><h5>4. Experience &amp; Projects 섹션 (주요 경력 및 활동)</h5><ol><li>데이터 총괄 책임: AI 디지털 교육자료의 효용성 검증 및 활용 방안 연구·데이터 총괄</li><li>정책 및 자문 활동: AI 기반 국가직무능력표준(NCS) 개발 및 개선 자문위원</li><li>실무 인재 양성: 풀스택 개발자 양성과정 직업훈련교사로서 현장 중심의 개발자 육성</li></ol><h5>5. Contact &amp; Footer 섹션 (연락처 및 하단 정보)</h5><ul><li>공식 채널: buildwork.kr 바로가기 배너 또는 버튼</li><li>협업 안내: AI 교육, 자문, 프로젝트 협업 문의 유도 문구 배치</li></ul>
+기획안에서 수정하거나 추가하고 싶은 내용이 있으신가요?</div>
+  </div>
+
+  <div class="panel blue">
+    <h4><span class="badge navy">살펴보기</span>기획안에서 확인할 것</h4>
+    <ul>
+      <li>강사가 답한 것은 "buildwork대표, AI, 교육"인데 AI는 "AI와 교육의 미래를 설계하는"이라는 말을 덧붙였습니다. 내가 하지 않은 말이 들어갔는지 읽어 봅니다.</li>
+      <li>과장되거나 어색한 문장은 이 단계에서 내 말투로 고칩니다. 코드를 만든 뒤에 고치는 것보다 쉽습니다.</li>
+    </ul>
+  </div>
+
+  <!-- 3 -->
+  <div class="kk" id="s3">
+    <span class="no">3</span>
+    <h2>코드 요청과 완성한 화면<small>HTML 파일 하나</small></h2>
+  </div>
+
+  <div class="chat">
+    <div class="msg me"><span class="who">강사</span>네, 요약해 준 기획안대로 깔끔하고 전문적인 화이트/블루 톤의 자기소개 웹 페이지 코드를 작성해 주세요.</div>
+    <div class="msg ai"><span class="who">Gemini</span>기획한 내용을 바탕으로 깔끔하고 전문적인 화이트 &amp; 블루 톤의 반응형 자기소개 웹 페이지 코드를 작성했습니다.
+
+별도의 프레임워크 설치 없이 단일 HTML 파일로 바로 실행해 볼 수 있도록 구성했으며, 가독성을 높이기 위해 웹 폰트(Pretendard)와 부드러운 스크롤·애니메이션 효과를 적용했습니다.
+
+아래 코드를 복사하여 메모장이나 코드 에디터(VS Code 등)에 붙여넣은 뒤, index.html이라는 이름으로 저장하고 브라우저에서 열어보세요.</div>
+  </div>
+
+  <p>AI가 만든 코드를 index.html로 저장해 연 화면입니다. 아래 화면 안에서 스크롤해 볼 수 있습니다.</p>
+  <div class="frame"><iframe src="result.html" title="완성한 자기소개 웹페이지" loading="lazy"></iframe></div>
+  <div class="actions"><a class="btn line" href="result.html" target="_blank">새 창으로 열기</a></div>
+
+  <div class="takeaway">
+    <span class="badge navy">핵심</span>
+    <p>코드를 바로 요청하지 않고 인터뷰로 재료를 먼저 모았습니다. 요약한 기획안을 확인한 뒤에 코드를 요청하니 내 이야기가 들어간 화면이 한 번에 나왔습니다.</p>
+  </div>
+
+  <div class="actions"><a class="btn" href="../worksheet/">실습 활동지 열기</a></div>
+  <p><a class="back" href="../">첫 화면으로</a></p>
+</main>
+<button id="toTop" aria-label="맨 위로">↑</button>
+<script>
+const t = document.getElementById("toTop");
+addEventListener("scroll", () => t.classList.toggle("show", scrollY > 600));
+t.onclick = () => scrollTo({ top: 0, behavior: "smooth" });
+</script>
+</body>
+</html>
