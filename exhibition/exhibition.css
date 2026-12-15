@@ -1,0 +1,80 @@
+/* AI 바이브 코딩 캠프 전시회 — 전시장 벽면을 정면에서 본 구성 */
+:root {
+  --font: Pretendard, -apple-system, "Malgun Gothic", sans-serif;
+  --w: 1440px;
+  --wall: #e2e2df; --wall-lit: #fdfdfc;
+  --ceil-1: #c4c4c1; --ceil-2: #dcdcd9;
+  --floor-1: #c9c9c6; --floor-2: #efefed; --skirting: #fafaf9;
+  --ink: #26282c; --soft: #7b7f87; --accent: #19396b; --point: #e4572e;
+  --frame: #ffffff; --metal-1: #8b8d90; --metal-2: #dcdddf;
+  --empty-1: #f4f4f2; --empty-2: #e6e6e3; --rule: #e4e4e1;
+  --gap: 40px; --lamp-drop: 44px; --floor-gap: 34px; --floor-h: 84px;
+  --top-btn: 46px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: var(--font); color: var(--ink); background: var(--wall); line-height: 1.55; }
+a { color: inherit; text-decoration: none; }
+
+
+/* 전시실 한 줄: 천장 · 벽 · 바닥 */
+.room { position: relative; overflow: hidden; background: var(--wall); }
+.ceiling { height: 50px; background:
+    radial-gradient(ellipse 56px 8px at 50% 62%, #fff 45%, rgba(255, 255, 255, 0) 75%) 0 0 / 260px 100% repeat-x,
+    linear-gradient(var(--ceil-1), var(--ceil-2));
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .13); position: relative; z-index: 2; }
+.wall { position: relative; z-index: 1; max-width: var(--w); margin: 0 auto; padding: var(--lamp-drop) 36px var(--floor-gap); display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--gap); }
+.floor { height: var(--floor-h); border-top: 8px solid var(--skirting); background: linear-gradient(var(--floor-1), var(--floor-2) 65%); box-shadow: inset 0 14px 16px -10px rgba(0, 0, 0, .28); }
+
+/* 첫 줄 벽의 전시 제목과 전시실 표지판 */
+.entrance { flex: 0 0 100%; text-align: center; padding: 34px 0 70px; position: relative; }
+.entrance::before { content: ""; position: absolute; inset: -60px 10% 0; z-index: -1; background: radial-gradient(ellipse 50% 70% at 50% 0, var(--wall-lit), rgba(255, 255, 255, 0) 72%); }
+.entrance .kicker { font-size: 13px; font-weight: 700; letter-spacing: .34em; color: var(--point); }
+.entrance h1 { margin: 14px 0 12px; font-size: 44px; font-weight: 800; line-height: 1.3; letter-spacing: -.02em; }
+.entrance .date { font-size: 18px; color: var(--soft); font-variant-numeric: tabular-nums; }
+.signs { display: inline-flex; gap: 10px; margin-top: 30px; }
+.signs a { font-size: 15.5px; font-weight: 600; color: var(--soft); background: var(--frame); padding: 10px 22px; box-shadow: 0 1px 2px rgba(0, 0, 0, .18), 0 8px 14px -8px rgba(0, 0, 0, .3); }
+.signs a small { display: block; font-size: 11px; letter-spacing: .16em; color: var(--point); font-weight: 700; }
+.signs a[aria-current="page"] { background: var(--ink); color: #fff; }
+.signs a[aria-current="page"] small { color: #ffb59f; }
+
+/* 작품 한 점: 조명 · 액자 · 이름표 */
+.spot { flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)); position: relative; min-width: 0; }
+.spot::before { content: ""; position: absolute; z-index: -1; left: 4%; right: 4%; top: -10px; height: 78%; border-radius: 50%; background: var(--wall-lit); filter: blur(46px); }
+.lamp { position: relative; width: 30px; height: 20px; margin: 0 auto 30px; border-radius: 3px 3px 11px 11px; background: linear-gradient(90deg, var(--metal-1), var(--metal-2) 45%, var(--metal-1)); box-shadow: 0 4px 6px rgba(0, 0, 0, .22); }
+.lamp::before { content: ""; position: absolute; left: 13px; bottom: 100%; width: 4px; height: var(--lamp-drop); background: var(--metal-1); }
+.lamp::after { content: ""; position: absolute; left: 4px; right: 4px; bottom: -3px; height: 6px; border-radius: 50%; background: #fff; box-shadow: 0 0 16px 7px rgba(255, 255, 255, .95); }
+.piece { display: block; }
+.frame { background: var(--frame); padding: 11px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .05), 7px 12px 20px -8px rgba(0, 0, 0, .3), 0 22px 30px -14px rgba(0, 0, 0, .42); transition: transform .2s, box-shadow .2s; }
+a.piece:hover .frame, a.piece:focus-visible .frame, .frame-link:hover, .frame-link:focus-visible { transform: translateY(-6px) scale(1.015); box-shadow: 0 0 0 1px rgba(0, 0, 0, .05), 9px 16px 26px -8px rgba(0, 0, 0, .32), 0 34px 38px -16px rgba(0, 0, 0, .46); }
+a.piece:focus-visible, .frame-link:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.frame-link { display: block; }
+.shot { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; background: #d5d7db; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .12); }
+.shot.letter { display: grid; place-items: center; font-size: 40px; font-weight: 700; color: #fff; background: linear-gradient(135deg, #9aa3b5, #5f6b84); }
+.shot.empty { display: grid; place-items: center; font-size: 14px; letter-spacing: .12em; color: #b3b5b9; background: linear-gradient(135deg, var(--empty-1), var(--empty-2)); }
+.plate { width: fit-content; min-width: 58%; max-width: 92%; margin: 16px auto 0; padding: 7px 16px 8px; text-align: center; background: var(--frame); box-shadow: 0 1px 2px rgba(0, 0, 0, .2), 0 6px 10px -6px rgba(0, 0, 0, .28); }
+.plate .no { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: .18em; color: var(--point); }
+.plate b { font-size: 17px; }
+.plate .sno { font-size: 12.5px; font-weight: 500; color: var(--soft); margin-left: 5px; }
+.spot.waiting .plate b { color: var(--soft); }
+
+/* 팀 프로젝트: 큰 액자와 설명판 */
+.team .plate { width: 100%; max-width: none; text-align: left; padding: 18px 22px 20px; }
+.team .plate h3 { margin: 4px 0 0; font-size: 23px; letter-spacing: -.01em; }
+.team .plate h3.pending { color: var(--soft); font-weight: 600; }
+.team .members { display: flex; flex-wrap: wrap; gap: 4px 14px; list-style: none; margin: 10px 0; padding: 9px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); font-size: 15px; color: var(--soft); min-height: 42px; }
+.team .members a { color: var(--accent); font-weight: 600; border-bottom: 1px solid currentColor; }
+.team .plate p { margin: 0 0 14px; font-size: 15.5px; }
+.team .go { display: inline-block; font-size: 14.5px; font-weight: 600; background: var(--ink); color: #fff; padding: 7px 18px; }
+.team .go.off { background: none; color: var(--soft); border: 1px solid #cfcfcc; }
+
+.to-top { position: fixed; right: 24px; bottom: 24px; width: var(--top-btn); height: var(--top-btn); border-radius: 50%; border: 0; background: #111; color: #fff; font-size: 20px; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 60; }
+.to-top.show { opacity: 1; pointer-events: auto; }
+
+@media (max-width: 760px) {
+  :root { --gap: 22px; --floor-h: 60px; }
+  .wall { padding-left: 18px; padding-right: 18px; }
+  .entrance { padding: 20px 0 50px; }
+  .entrance h1 { font-size: 28px; }
+  .signs a { padding: 9px 16px; font-size: 14.5px; }
+}
