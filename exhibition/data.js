@@ -33,7 +33,7 @@ const STUDENTS = [
   { id: "lee-dain", name: "이다인", url: "https://stupendous-cajeta-9d2bfc.netlify.app/", shot: "shots/lee-dain.webp" },
   { id: "park-doyun", name: "박도윤", url: "https://serene-bubblegum-ff999f.netlify.app", shot: "shots/park-doyun.webp" },
   { id: "park-eunhyeok", name: "박은혁", url: "https://superlative-kringle-e139ca.netlify.app/", shot: "shots/park-eunhyeok.webp" },
-  { id: "lee-juhyeok", name: "이주혁", url: "", shot: "" },
+  { id: "lee-juhyeok", name: "이주혁", url: "https://helpful-gingersnap-ccf2cf.netlify.app/", shot: "shots/lee-juhyeok.webp" },
 ];
 
 const TEAMS = [
