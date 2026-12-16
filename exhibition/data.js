@@ -13,6 +13,8 @@
  *     members: ["choi-taehyeon", "lee-taehyeon-20311"] }
  *   - members : 학생 id 를 적으면 이름이 자기소개 웹앱 링크가 된다.
  *               STUDENTS 에 없는 값은 이름으로 보고 링크 없이 그대로 표시한다.
+ *   - roles   : { "학생 id": "역할" }. 이름 뒤에 역할이 작게 붙는다. 없어도 된다.
+ *   - slides  : 발표 자료 PDF 경로(slides/<영문 이름>.pdf). 넣으면 "발표 자료 보기" 버튼이 생긴다.
  *   - topic, intro, url, shot 을 비워 두면 그 자리에 "준비 중"이 나온다.
  */
 const EXHIBITION = {
@@ -37,7 +39,10 @@ const STUDENTS = [
 ];
 
 const TEAMS = [
-  { name: "1팀", topic: "", intro: "", url: "", shot: "", members: [] },
+  { name: "동고동락", topic: "성적계산기", intro: "지필고사와 수행평가 점수를 입력해 현재 성적과 수준을 파악하고, 결과를 이미지로 저장해 친구와 공유하는 웹앱", url: "https://luminous-medovik-7f6c81.netlify.app/", shot: "shots/team-1.webp",
+    members: ["park-doyun", "park-eunhyeok", "lee-dain"],
+    roles: { "park-doyun": "PPT 제작", "park-eunhyeok": "PPT 발표", "lee-dain": "아이디어 제시" },
+    slides: "slides/donggodongrak.pdf" },
   { name: "2팀", topic: "", intro: "", url: "", shot: "", members: [] },
   { name: "3팀", topic: "", intro: "", url: "", shot: "", members: [] },
   { name: "4팀", topic: "", intro: "", url: "", shot: "", members: [] },

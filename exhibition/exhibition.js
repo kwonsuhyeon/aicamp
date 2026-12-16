@@ -57,6 +57,8 @@
       if (s && s.url) { const a = ext(el("a"), s.url); a.append(nameNode(s)); li.append(a); }
       else if (s) li.append(nameNode(s));
       else li.textContent = m;
+      const role = t.roles && t.roles[m];
+      if (role) li.append(el("span", "role", role));
       ul.append(li);
     });
     if (!ul.children.length) ul.append(el("li", "", "팀원 준비 중"));
@@ -67,6 +69,7 @@
       el("p", "", t.intro || "12월 16일 공개 예정"),
       t.url ? ext(el("a", "go", "사이트 보기 →"), t.url) : el("span", "go off", "준비 중")
     );
+    if (t.slides) plate.append(ext(el("a", "go alt", "발표 자료 보기"), t.slides));
     piece.append(plate); spot.append(piece);
     return spot;
   }
