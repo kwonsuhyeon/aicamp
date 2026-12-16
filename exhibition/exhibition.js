@@ -91,6 +91,12 @@
       signs.append(a);
     });
     e.append(h1, el("div", "date", EXHIBITION.date), signs);
+    // 발표 화면을 보고 휴대폰으로 같은 전시실을 여는 QR
+    const qr = el("figure", "qr");
+    const img = el("img"); img.src = "qr/" + page + ".png"; img.alt = "이 전시실 주소 QR";
+    img.width = 132; img.height = 132;
+    qr.append(img, el("figcaption", "", "휴대폰으로 열기"));
+    e.append(qr);
     return e;
   }
 

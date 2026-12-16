@@ -43,7 +43,7 @@ const TEAMS = [
     members: ["park-doyun", "park-eunhyeok", "lee-dain"],
     roles: { "park-doyun": "PPT 제작", "park-eunhyeok": "PPT 발표", "lee-dain": "아이디어 제시" },
     slides: "slides/donggodongrak.pdf" },
-  { name: "옹범이와 친구들", topic: "기숙사 생활을 편리하게 만들기", intro: "세탁실·헬스장 현황 확인, 조식 신청, 외출·외박 신청, 상벌점 조회를 한 번의 로그인으로 처리하는 기숙사 통합 플랫폼 DORM:ON", url: "https://funny-pasca-32494b.netlify.app/", shot: "shots/team-2.webp",
+  { name: "옹범이와 친구들", topic: "기숙사 생활을 편리하게 만들기", intro: "세탁실·헬스장 현황 확인, 조식 신청, 외출·외박 신청, 상벌점 조회를 한 번의 로그인으로 처리하는 기숙사 통합 플랫폼 DORM:ON. 시연용 관리자 아이디 dormon_admin, 비밀번호 DormOn2026!", url: "https://funny-pasca-32494b.netlify.app/", shot: "shots/team-2.webp",
     members: ["shin-donguk", "park-jongbeom", "kim-seongyun", "lee-taehyeon-20311"],
     roles: { "shin-donguk": "디자인 및 제작", "park-jongbeom": "치어 및 도움", "kim-seongyun": "치어 및 도움", "lee-taehyeon-20311": "아이디어 기획 및 발표" },
     slides: "slides/ongbeom-and-friends.pdf" },
