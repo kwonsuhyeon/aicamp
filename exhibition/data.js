@@ -21,7 +21,6 @@ const EXHIBITION = {
 };
 
 const STUDENTS = [
-  { id: "lee-juhyeok", name: "이주혁", url: "", shot: "" },
   { id: "choi-taehyeon", name: "최태현", url: "https://marvelous-granita-9d6433.netlify.app", shot: "shots/choi-taehyeon.webp" },
   { id: "lee-taehyeon-20211", name: "이태현", studentNo: "20211", url: "https://iloverpg.github.io/introduce_myself-1/", shot: "shots/lee-taehyeon-20211.webp", manualShot: true },
   { id: "kim-juno", name: "김준오", url: "https://regal-biscuit-af566a.netlify.app/", shot: "shots/kim-juno.webp" },
@@ -34,6 +33,7 @@ const STUDENTS = [
   { id: "lee-dain", name: "이다인", url: "https://stupendous-cajeta-9d2bfc.netlify.app/", shot: "shots/lee-dain.webp" },
   { id: "park-doyun", name: "박도윤", url: "https://serene-bubblegum-ff999f.netlify.app", shot: "shots/park-doyun.webp" },
   { id: "park-eunhyeok", name: "박은혁", url: "https://superlative-kringle-e139ca.netlify.app/", shot: "shots/park-eunhyeok.webp" },
+  { id: "lee-juhyeok", name: "이주혁", url: "", shot: "" },
 ];
 
 const TEAMS = [
