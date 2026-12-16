@@ -31,10 +31,9 @@ const STUDENTS = [
   { id: "shin-donguk", name: "신동욱", url: "https://hilarious-licorice-dd7932.netlify.app/", shot: "shots/shin-donguk.webp" },
   { id: "lee-taehyeon-20311", name: "이태현", studentNo: "20311", url: "https://dlxogus09.netlify.app/", shot: "shots/lee-taehyeon-20311.webp" },
   { id: "jeong-jaeyeong", name: "정재영", url: "https://effulgent-crumble-796ddd.netlify.app/", shot: "shots/jeong-jaeyeong.webp" },
-  { id: "kim-jinseo", name: "김진서", url: "", shot: "" },
-  { id: "lee-dain", name: "이다인", url: "", shot: "" },
+  { id: "lee-dain", name: "이다인", url: "https://stupendous-cajeta-9d2bfc.netlify.app/", shot: "shots/lee-dain.webp" },
   { id: "park-doyun", name: "박도윤", url: "https://serene-bubblegum-ff999f.netlify.app", shot: "shots/park-doyun.webp" },
-  { id: "park-eunhyeok", name: "박은혁", url: "", shot: "" },
+  { id: "park-eunhyeok", name: "박은혁", url: "https://superlative-kringle-e139ca.netlify.app/", shot: "shots/park-eunhyeok.webp" },
 ];
 
 const TEAMS = [
