@@ -16,10 +16,14 @@
  *   - roles   : { "학생 id": "역할" }. 이름 뒤에 역할이 작게 붙는다. 없어도 된다.
  *   - slides  : 발표 자료 PDF 경로(slides/<영문 이름>.pdf). 넣으면 "발표 자료 보기" 버튼이 생긴다.
  *   - topic, intro, url, shot 을 비워 두면 그 자리에 "준비 중"이 나온다.
+ *
+ * 회차 (ROUNDS)
+ *   회차마다 학생·팀 배열을 따로 둔다. 1회차는 STUDENTS·TEAMS, 2회차는 STUDENTS_2·TEAMS_2.
+ *   처음 열면 작품이 있는 가장 최근 회차가 나오고, 주소 뒤에 ?round=1 을 붙이면 그 회차가 열린다.
+ *   학생 id 는 회차가 달라도 겹치지 않게 한다. 2회차 팀 캡처 파일은 shots/team-5.webp 부터 쓴다.
  */
 const EXHIBITION = {
   title: ["동아마이스터고등학교", "AI 바이브 코딩 캠프 전시회"],
-  date: "2026-12-15 ~ 2026-12-16",
 };
 
 const STUDENTS = [
@@ -55,4 +59,27 @@ const TEAMS = [
     members: ["park-sumin", "choi-taehyeon", "kim-juno"],
     roles: { "park-sumin": "PPT 제작", "choi-taehyeon": "웹앱 제작", "kim-juno": "웹앱 제작" },
     slides: "slides/yeohaeng-on.pdf" },
+];
+
+/* ── 2회차 ── */
+const STUDENTS_2 = [
+  { id: "kim-taeuk", name: "김태욱", url: "https://strong-heliotrope-909d06.netlify.app", shot: "shots/kim-taeuk.webp" },
+  { id: "kim-byeol", name: "김별", url: "https://resplendent-douhua-5283bd.netlify.app", shot: "shots/kim-byeol.webp" },
+  { id: "park-junpyo", name: "박준표", url: "https://enchanting-malabi-2572f6.netlify.app", shot: "shots/park-junpyo.webp" },
+  { id: "kim-seon-gyun", name: "김선균", url: "https://sprightly-frangollo-684272.netlify.app", shot: "shots/kim-seon-gyun.webp" },
+  { id: "song-eunsu", name: "송은수", url: "https://precious-croissant-370231.netlify.app", shot: "shots/song-eunsu.webp" },
+  { id: "choi-mingi", name: "최민기", url: "https://melodic-douhua-57cbd2.netlify.app", shot: "shots/choi-mingi.webp" },
+  { id: "park-jaejin", name: "박재진", url: "https://luminous-dieffenbachia-4b7130.netlify.app", shot: "shots/park-jaejin.webp" },
+  { id: "pyo-jaeyun", name: "표재윤", url: "https://elaborate-tartufo-0da1c1.netlify.app", shot: "shots/pyo-jaeyun.webp" },
+  { id: "lee-seungmin", name: "이승민", url: "https://benevolent-jalebi-ee9db3.netlify.app", shot: "shots/lee-seungmin.webp" },
+  { id: "ryu-jaemin", name: "류재민", url: "https://voluble-kataifi-840cb8.netlify.app", shot: "shots/ryu-jaemin.webp" },
+  { id: "kim-gisu", name: "김기수", url: "https://coruscating-dragon-0d0c56.netlify.app", shot: "shots/kim-gisu.webp" },
+];
+
+const TEAMS_2 = [
+];
+
+const ROUNDS = [
+  { id: "1", label: "1회차", date: "2026-12-15 ~ 2026-12-16", students: STUDENTS, teams: TEAMS },
+  { id: "2", label: "2회차", date: "2026-12-29 ~ 2026-12-30", students: STUDENTS_2, teams: TEAMS_2 },
 ];
