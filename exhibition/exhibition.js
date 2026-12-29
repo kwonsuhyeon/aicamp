@@ -101,10 +101,9 @@
       signs.append(a);
     });
     e.append(h1, tabs, el("div", "date", round.date), signs);
-    // 발표 화면을 보고 휴대폰으로 같은 전시실을 여는 QR. QR 주소에는 회차가 없어 처음 열리는 회차에서만 보인다.
-    if (round !== latest) return e;
+    // 발표 화면을 보고 휴대폰으로 같은 전시실을 여는 QR. 회차마다 그림이 따로 있다(qr/students-1.png 등).
     const qr = el("figure", "qr");
-    const img = el("img"); img.src = "qr/" + page + ".png"; img.alt = "이 전시실 주소 QR";
+    const img = el("img"); img.src = "qr/" + page + "-" + round.id + ".png"; img.alt = "이 전시실 주소 QR";
     img.width = 132; img.height = 132;
     qr.append(img, el("figcaption", "", "휴대폰으로 열기"));
     e.append(qr);
