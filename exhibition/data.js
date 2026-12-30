@@ -14,7 +14,7 @@
  *   - members : 학생 id 를 적으면 이름이 자기소개 웹앱 링크가 된다.
  *               STUDENTS 에 없는 값은 이름으로 보고 링크 없이 그대로 표시한다.
  *   - roles   : { "학생 id": "역할" }. 이름 뒤에 역할이 작게 붙는다. 없어도 된다.
- *   - slides  : 발표 자료 PDF 경로(slides/<영문 이름>.pdf). 넣으면 "발표 자료 보기" 버튼이 생긴다.
+ *   - slides  : 발표 자료 PDF 경로(slides/<영문 이름>.pdf) 또는 Canva 같은 외부 주소. 넣으면 "발표 자료 보기" 버튼이 생긴다.
  *   - topic, intro, url, shot 을 비워 두면 그 자리에 "준비 중"이 나온다.
  *
  * 회차 (ROUNDS)
@@ -79,6 +79,21 @@ const STUDENTS_2 = [
 ];
 
 const TEAMS_2 = [
+  { name: "무능사", topic: "동아마이스터고 일정 캘린더", intro: "학교 일정을 달력과 목록으로 확인하고, 구글 캘린더에 추가하거나 .ics 파일로 저장하는 웹앱", url: "https://dapper-hamster-6550be.netlify.app", shot: "shots/team-5.webp",
+    members: ["kim-seon-gyun", "kim-gisu", "pyo-jaeyun"],
+    slides: "https://canva.link/1x52rwj402to86b" },
+  { name: "재진이야", topic: "오늘 저녁 뭐 먹지?", intro: "뒤집힌 카드 다섯 장 중 한 장을 골라 저녁 메뉴를 정하고, 입력한 지역의 맛집을 지도에서 찾는 웹앱", url: "https://statuesque-kelpie-37d46b.netlify.app", shot: "shots/team-6.webp",
+    members: ["choi-mingi", "park-jaejin", "song-eunsu"],
+    roles: { "choi-mingi": "웹앱 제작 및 수정", "park-jaejin": "PPT 제작 및 검토", "song-eunsu": "아이디어 및 총괄" },
+    slides: "slides/jaejin-iya.pdf" },
+  { name: "초코하임과 버터와플", topic: "교실 데시벨 알림 웹앱", intro: "수업 시간의 교실 소음을 측정하고, 기준치를 넘으면 선생님에게 알리는 웹앱", url: "https://sage-treacle-33a31f.netlify.app", shot: "shots/team-7.webp",
+    members: ["kim-taeuk", "kim-byeol", "ryu-jaemin"],
+    roles: { "kim-taeuk": "기획", "kim-byeol": "디자인", "ryu-jaemin": "조장" },
+    slides: "slides/chocoheim-butterwaffle.pdf" },
+  { name: "1학년", topic: "Bueok 한식 레시피", intro: "냉장고 속 재료로 한식 레시피를 추천받고, 나만의 레시피를 게시판에서 나누는 웹앱", url: "https://zingy-centaur-4d6af8.netlify.app", shot: "shots/team-8.webp",
+    members: ["park-junpyo", "bang-seonghun", "kwon-mingyeol"],
+    roles: { "park-junpyo": "웹 개발 및 발표", "bang-seonghun": "발표 자료 제작", "kwon-mingyeol": "발표 자료 제작" },
+    slides: "slides/bueok.pdf" },
 ];
 
 const ROUNDS = [
