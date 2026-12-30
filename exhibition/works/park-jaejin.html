@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>노력하는 엔지니어 박재진 입니다.</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --bg-elevated: #171a21;
+      --card-bg: #1c2029;
+      --card-border: #2a303d;
+      --text-main: #f3f4f6;
+      --text-sub: #b4bccb;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --accent-2: #60a5fa;
+      --goal-short: #34d399;
+      --goal-long: #a78bfa;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.08), transparent 35%),
+        radial-gradient(circle at 85% 90%, rgba(96, 165, 250, 0.07), transparent 35%),
+        var(--bg);
+      color: var(--text-main);
+      line-height: 1.75;
+      min-height: 100vh;
+      padding: 48px 20px 80px;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 48px; /* 각 칸 사이 간격 확대 */
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(145deg, rgba(28, 32, 41, 0.96), rgba(23, 26, 33, 0.96));
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 56px 40px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--goal-long));
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5.2vw, 3.4rem); /* 제목 크게 확대 */
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.25;
+      color: var(--text-main);
+      word-break: keep-all;
+      text-align: center;
+    }
+
+    /* 제목 옆 기어 애니메이션 */
+    .gear-wrap {
+      width: clamp(58px, 7vw, 84px);
+      height: clamp(58px, 7vw, 84px);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gear-svg {
+      width: 100%;
+      height: 100%;
+      animation: spinGear 10s linear infinite;
+      filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.35));
+    }
+
+    @keyframes spinGear {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Section Card (Text + Illustration) */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 36px;
+      box-shadow: var(--shadow);
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .split-card {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px; /* 텍스트와 그림 칸 사이 간격 확대 */
+      align-items: center;
+    }
+
+    .text-box {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      width: fit-content;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    h2 {
+      font-size: clamp(1.3rem, 2.6vw, 1.65rem);
+      font-weight: 700;
+      color: var(--text-main);
+      word-break: keep-all;
+    }
+
+    .text-box p {
+      font-size: clamp(0.98rem, 1.6vw, 1.06rem);
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+
+    /* Illustration Box */
+    .visual-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 230px;
+      overflow: hidden;
+    }
+
+    .visual-box svg {
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+      display: block;
+    }
+
+    .visual-label {
+      margin-top: 12px;
+      font-size: 0.82rem;
+      color: #8b95a7;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    /* Subtle hover animations for SVGs */
+    .cnc-head {
+      transition: transform 0.6s ease;
+    }
+    .card:hover .cnc-head {
+      transform: translateY(10px);
+    }
+
+    .cad-cube {
+      transition: transform 0.5s ease;
+      transform-origin: center;
+    }
+    .card:hover .cad-cube {
+      transform: scale(1.05);
+    }
+
+    /* Goals Section (2 Columns) */
+    .goals-section {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .goals-header {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 0 4px;
+    }
+
+    .goals-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 36px; /* 두 목표 칸 사이 간격 확대 */
+    }
+
+    .goal-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .goal-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .goal-card.short {
+      border-top: 4px solid var(--goal-short);
+    }
+
+    .goal-card.short:hover {
+      border-color: rgba(52, 211, 153, 0.55);
+    }
+
+    .goal-card.long {
+      border-top: 4px solid var(--goal-long);
+    }
+
+    .goal-card.long:hover {
+      border-color: rgba(167, 139, 250, 0.55);
+    }
+
+    .goal-badge {
+      display: inline-block;
+      width: fit-content;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .goal-card.short .goal-badge {
+      color: var(--goal-short);
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+    }
+
+    .goal-card.long .goal-badge {
+      color: var(--goal-long);
+      background: rgba(167, 139, 250, 0.12);
+      border: 1px solid rgba(167, 139, 250, 0.3);
+    }
+
+    .goal-text {
+      font-size: clamp(1.1rem, 2vw, 1.28rem);
+      font-weight: 700;
+      color: var(--text-main);
+      word-break: keep-all;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      body {
+        padding: 28px 14px 56px;
+      }
+
+      .container {
+        gap: 32px;
+      }
+
+      header {
+        padding: 40px 22px;
+      }
+
+      .header-inner {
+        gap: 16px;
+      }
+
+      .card {
+        padding: 24px 20px;
+      }
+
+      .split-card {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .visual-box {
+        min-height: 190px;
+        padding: 16px;
+      }
+
+      .goals-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .goal-card {
+        padding: 24px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- 대표 제목 + 기어 그림 -->
+    <header class="reveal">
+      <div class="header-inner">
+        <h1>노력하는 엔지니어 박재진 입니다.</h1>
+        <div class="gear-wrap" aria-hidden="true">
+          <svg class="gear-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="gearGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#38bdf8" />
+                <stop offset="100%" stop-color="#60a5fa" />
+              </linearGradient>
+            </defs>
+            <!-- 기어 톱니 -->
+            <g fill="url(#gearGrad)">
+              <rect x="43" y="4" width="14" height="16" rx="3" />
+              <rect x="43" y="80" width="14" height="16" rx="3" />
+              <rect x="4" y="43" width="16" height="14" rx="3" />
+              <rect x="80" y="43" width="16" height="14" rx="3" />
+              <rect x="43" y="4" width="14" height="16" rx="3" transform="rotate(45 50 50)" />
+              <rect x="43" y="80" width="14" height="16" rx="3" transform="rotate(45 50 50)" />
+              <rect x="4" y="43" width="16" height="14" rx="3" transform="rotate(45 50 50)" />
+              <rect x="80" y="43" width="16" height="14" rx="3" transform="rotate(45 50 50)" />
+            </g>
+            <!-- 기어 본체 -->
+            <circle cx="50" cy="50" r="34" fill="url(#gearGrad)" />
+            <!-- 내부 음영 및 축 구멍 -->
+            <circle cx="50" cy="50" r="22" fill="#1c2029" />
+            <circle cx="50" cy="50" r="14" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="6 4" />
+            <circle cx="50" cy="50" r="7" fill="#38bdf8" />
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <!-- 자기소개 + CNC 기계 -->
+    <section class="card split-card reveal" aria-label="자기소개">
+      <div class="text-box">
+        <span class="section-tag">자기소개</span>
+        <h2>자기소개</h2>
+        <p>
+          저의 강점은 노력 이라고 생각합니다. 자격증 실기 합격하기 위해서 학교에서는 물론 집에서도 실기연습을 하며 노력했기 때문에 그렇게 생각하였습니다.
+        </p>
+      </div>
+      <div class="visual-box" aria-hidden="true">
+        <!-- CNC 기계 일러스트 (Inline SVG) -->
+        <svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="cncBody" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#334155" />
+              <stop offset="100%" stop-color="#1e293b" />
+            </linearGradient>
+            <linearGradient id="cncWindow" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0f172a" />
+              <stop offset="100%" stop-color="#172554" />
+            </linearGradient>
+          </defs>
+          <!-- 바닥 그림자 -->
+          <ellipse cx="160" cy="202" rx="130" ry="8" fill="rgba(0,0,0,0.45)" />
+          <!-- 본체 하우징 -->
+          <rect x="34" y="28" width="252" height="168" rx="12" fill="url(#cncBody)" stroke="#475569" stroke-width="2" />
+          <!-- 상단 상태 바 -->
+          <rect x="46" y="38" width="150" height="14" rx="4" fill="#0f172a" />
+          <circle cx="58" cy="45" r="3" fill="#34d399" />
+          <circle cx="70" cy="45" r="3" fill="#38bdf8" />
+          <circle cx="82" cy="45" r="3" fill="#fbbf24" />
+          <!-- 가공실 창문 -->
+          <rect x="48" y="62" width="160" height="114" rx="8" fill="url(#cncWindow)" stroke="#38bdf8" stroke-width="1.5" stroke-opacity="0.6" />
+          <!-- 내부 레일 -->
+          <line x1="60" y1="86" x2="196" y2="86" stroke="#475569" stroke-width="4" />
+          <line x1="60" y1="158" x2="196" y2="158" stroke="#64748b" stroke-width="6" />
+          <!-- 공작물 -->
+          <rect x="104" y="138" width="52" height="20" rx="2" fill="#94a3b8" stroke="#cbd5e1" stroke-width="1" />
+          <rect x="96" y="150" width="68" height="8" rx="2" fill="#475569" />
+          <!-- 스핀들 헤드 -->
+          <g class="cnc-head">
+            <rect x="116" y="74" width="28" height="32" rx="4" fill="#38bdf8" />
+            <rect x="122" y="106" width="16" height="12" rx="2" fill="#cbd5e1" />
+            <polygon points="126,118 134,118 130,136" fill="#e2e8f0" />
+            <!-- 절삭 스파크 -->
+            <circle cx="130" cy="136" r="3" fill="#fde047" />
+            <line x1="122" y1="132" x2="117" y2="127" stroke="#fde047" stroke-width="1.5" />
+            <line x1="138" y1="132" x2="143" y2="127" stroke="#fde047" stroke-width="1.5" />
+          </g>
+          <!-- 우측 컨트롤 패널 -->
+          <rect x="220" y="62" width="54" height="114" rx="6" fill="#0f172a" stroke="#475569" stroke-width="1.5" />
+          <rect x="226" y="70" width="42" height="30" rx="3" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1" />
+          <line x1="230" y1="78" x2="256" y2="78" stroke="#38bdf8" stroke-width="2" />
+          <line x1="230" y1="86" x2="262" y2="86" stroke="#34d399" stroke-width="2" />
+          <line x1="230" y1="94" x2="248" y2="94" stroke="#93c5fd" stroke-width="2" />
+          <!-- 버튼들 -->
+          <rect x="228" y="110" width="10" height="8" rx="1.5" fill="#334155" />
+          <rect x="242" y="110" width="10" height="8" rx="1.5" fill="#334155" />
+          <rect x="256" y="110" width="10" height="8" rx="1.5" fill="#334155" />
+          <rect x="228" y="124" width="10" height="8" rx="1.5" fill="#334155" />
+          <rect x="242" y="124" width="10" height="8" rx="1.5" fill="#334155" />
+          <rect x="256" y="124" width="10" height="8" rx="1.5" fill="#334155" />
+          <circle cx="247" cy="154" r="9" fill="#ef4444" stroke="#fca5a5" stroke-width="1.5" />
+        </svg>
+        <span class="visual-label">CNC 기계</span>
+      </div>
+    </section>
+
+    <!-- 주요 경험 + 솔리드웍스 -->
+    <section class="card split-card reveal" aria-label="주요 경험">
+      <div class="text-box">
+        <span class="section-tag">주요 경험</span>
+        <h2>주요 경험</h2>
+        <p>
+          저는 제도 실기시험을 볼때가 가장 기억에 남습니다. 그 이유는 제가 무려 1년동안 연습한 실기시험 이였고 실기시험 도중 제가 3D 작업에서 실수를 하였지만 포기하지 않고 끝까지 하여 결국 합격을 했기 때문입니다.
+        </p>
+      </div>
+      <div class="visual-box" aria-hidden="true">
+        <!-- 솔리드웍스 / 3D CAD 일러스트 (Inline SVG) -->
+        <svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="topFace" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.85" />
+              <stop offset="100%" stop-color="#0284c7" stop-opacity="0.85" />
+            </linearGradient>
+            <linearGradient id="leftFace" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1d4ed8" stop-opacity="0.9" />
+              <stop offset="100%" stop-color="#1e3a8a" stop-opacity="0.9" />
+            </linearGradient>
+            <linearGradient id="rightFace" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.85" />
+              <stop offset="100%" stop-color="#2563eb" stop-opacity="0.85" />
+            </linearGradient>
+          </defs>
+          <!-- CAD 뷰포트 프레임 -->
+          <rect x="20" y="16" width="280" height="188" rx="12" fill="#0f172a" stroke="#334155" stroke-width="2" />
+          <!-- 그리드 라인 -->
+          <g stroke="#1e293b" stroke-width="1">
+            <line x1="20" y1="54" x2="300" y2="54" />
+            <line x1="20" y1="92" x2="300" y2="92" />
+            <line x1="20" y1="130" x2="300" y2="130" />
+            <line x1="20" y1="168" x2="300" y2="168" />
+            <line x1="76" y1="16" x2="76" y2="204" />
+            <line x1="132" y1="16" x2="132" y2="204" />
+            <line x1="188" y1="16" x2="188" y2="204" />
+            <line x1="244" y1="16" x2="244" y2="204" />
+          </g>
+          <!-- 상단 CAD 배지 (SW 스타일) -->
+          <rect x="34" y="28" width="38" height="24" rx="5" fill="#dc2626" />
+          <text x="53" y="45" fill="#ffffff" font-size="12" font-weight="800" text-anchor="middle" font-family="Arial, sans-serif">SW</text>
+          <text x="80" y="44" fill="#94a3b8" font-size="11" font-weight="600" font-family="Arial, sans-serif">3D CAD</text>
+          <!-- 등각투상 3D 모델 -->
+          <g class="cad-cube">
+            <polygon points="160,52 224,84 160,116 96,84" fill="url(#topFace)" stroke="#e0f2fe" stroke-width="1.5" />
+            <polygon points="96,84 160,116 160,174 96,142" fill="url(#leftFace)" stroke="#bfdbfe" stroke-width="1.5" />
+            <polygon points="224,84 160,116 160,174 224,142" fill="url(#rightFace)" stroke="#bfdbfe" stroke-width="1.5" />
+            <!-- 상면 홀 표현 -->
+            <ellipse cx="160" cy="84" rx="20" ry="10" fill="#0f172a" stroke="#bae6fd" stroke-width="1.5" />
+          </g>
+          <!-- 좌표축 -->
+          <g stroke-width="2">
+            <line x1="50" y1="176" x2="50" y2="152" stroke="#34d399" />
+            <line x1="50" y1="176" x2="72" y2="176" stroke="#f87171" />
+            <line x1="50" y1="176" x2="36" y2="188" stroke="#60a5fa" />
+          </g>
+          <text x="50" y="147" fill="#34d399" font-size="9" font-weight="700" text-anchor="middle">Y</text>
+          <text x="79" y="179" fill="#f87171" font-size="9" font-weight="700">X</text>
+          <text x="27" y="193" fill="#60a5fa" font-size="9" font-weight="700">Z</text>
+        </svg>
+        <span class="visual-label">솔리드웍스 (3D CAD)</span>
+      </div>
+    </section>
+
+    <!-- 앞으로의 목표 (2칸 구성) -->
+    <section class="goals-section reveal" aria-label="앞으로의 목표">
+      <div class="goals-header">
+        <span class="section-tag">앞으로의 목표</span>
+        <h2>앞으로의 목표</h2>
+      </div>
+      <div class="goals-grid">
+        <article class="goal-card short">
+          <span class="goal-badge">단기적인 목표</span>
+          <p class="goal-text">전기기능사 합격</p>
+        </article>
+        <article class="goal-card long">
+          <span class="goal-badge">장기적인 목표</span>
+          <p class="goal-text">나라에 이바지 되는 기능장이 되는 것</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // 스크롤 시 카드가 부드럽게 나타나는 효과
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    document.querySelectorAll(".reveal").forEach((el) => {
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>

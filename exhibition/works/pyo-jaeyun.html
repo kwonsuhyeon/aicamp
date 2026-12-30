@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f8fa">
+  <title>끊임없는 노력으로 성장하는 사람</title>
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --surface: #ffffff;
+      --ink: #18212f;
+      --muted: #687386;
+      --line: #e7eaf0;
+      --accent: #315ee7;
+      --accent-soft: #edf2ff;
+      --radius: 22px;
+      --shadow: 0 18px 50px rgba(27, 42, 72, .07);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI",
+                   "Noto Sans KR", sans-serif;
+      line-height: 1.7;
+      letter-spacing: -.025em;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1080px, calc(100% - 48px)); margin: 0 auto; }
+    header { padding: 25px 0; }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font-size: 14px; font-weight: 800; letter-spacing: .12em; }
+    .nav-links { display: flex; gap: 25px; color: var(--muted); font-size: 13px; font-weight: 600; }
+    .nav-links a:hover { color: var(--accent); }
+    .hero { padding: clamp(60px, 10vw, 122px) 0 90px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      color: var(--accent); font-size: 12px; font-weight: 800; letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 25px; height: 2px; background: currentColor; }
+    h1 {
+      max-width: 780px; margin: 22px 0 20px;
+      font-size: clamp(38px, 6.4vw, 76px); line-height: 1.17;
+      letter-spacing: -.075em; font-weight: 850;
+    }
+    .hero-copy { max-width: 580px; margin: 0; color: var(--muted); font-size: clamp(15px, 1.8vw, 18px); }
+    .hero-bottom { display: flex; align-items: center; gap: 10px; margin-top: 35px; flex-wrap: wrap; }
+    .pill {
+      padding: 8px 15px; border-radius: 999px; background: var(--surface);
+      border: 1px solid var(--line); font-size: 13px; font-weight: 700;
+    }
+    .pill:first-child { color: var(--accent); background: var(--accent-soft); border-color: transparent; }
+    section { padding: 34px 0 76px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 24px; }
+    .section-kicker { color: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: .15em; }
+    h2 { margin: 5px 0 0; font-size: clamp(25px, 3vw, 34px); letter-spacing: -.055em; }
+    .strength-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .strength {
+      min-height: 150px; padding: 25px; background: var(--surface);
+      border: 1px solid var(--line); border-radius: var(--radius);
+      box-shadow: 0 8px 25px rgba(27, 42, 72, .025);
+    }
+    .strength-num { color: #9aa5b6; font-size: 12px; font-weight: 800; }
+    .strength h3 { margin: 18px 0 0; font-size: 23px; letter-spacing: -.05em; }
+    .experience-list { display: grid; gap: 14px; }
+    .experience {
+      display: grid; grid-template-columns: 62px 1fr; gap: 20px;
+      padding: 25px; background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius); transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .experience:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .experience-icon {
+      width: 54px; height: 54px; display: grid; place-items: center;
+      border-radius: 17px; background: var(--accent-soft); color: var(--accent);
+      font-size: 22px; font-weight: 800;
+    }
+    .experience h3 { margin: 0 0 5px; font-size: 19px; letter-spacing: -.04em; }
+    .experience p { margin: 0; color: var(--muted); font-size: 14px; }
+    .goal {
+      display: flex; align-items: center; justify-content: space-between; gap: 30px;
+      padding: clamp(28px, 5vw, 48px); border-radius: 28px;
+      background: #17243b; color: white; overflow: hidden; position: relative;
+    }
+    .goal::after {
+      content: ""; position: absolute; width: 220px; height: 220px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.13); right: 8%; top: -95px;
+      box-shadow: 0 0 0 28px rgba(255,255,255,.035), 0 0 0 58px rgba(255,255,255,.025);
+    }
+    .goal h2 { position: relative; z-index: 1; max-width: 520px; margin-top: 8px; }
+    .goal .section-kicker { color: #9db4ff; }
+    .goal-mark { position: relative; z-index: 1; color: #9db4ff; font-size: 52px; font-weight: 300; }
+    footer { padding: 25px 0 40px; color: #9aa3b1; font-size: 12px; text-align: center; }
+    @media (max-width: 680px) {
+      .wrap { width: min(100% - 36px, 540px); }
+      header { padding: 19px 0; }
+      .nav-links { gap: 13px; font-size: 11px; }
+      .hero { padding: 65px 0 65px; }
+      .strength-grid { grid-template-columns: 1fr; gap: 10px; }
+      .strength { min-height: auto; padding: 18px 20px; display: flex; align-items: center; gap: 18px; }
+      .strength h3 { margin: 0; }
+      .experience { grid-template-columns: 46px 1fr; gap: 14px; padding: 19px; }
+      .experience-icon { width: 44px; height: 44px; border-radius: 14px; font-size: 18px; }
+      .experience p { font-size: 13px; }
+      .goal { border-radius: 22px; }
+      .goal-mark { font-size: 38px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="페이지 처음">ABOUT ME</a>
+      <nav class="nav-links" aria-label="페이지 메뉴">
+        <a href="#strengths">강점</a>
+        <a href="#experience">주요 경험</a>
+        <a href="#goal">목표</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="wrap">
+      <section class="hero" aria-labelledby="main-title">
+        <div class="eyebrow">ABOUT ME</div>
+        <h1 id="main-title">끊임없는 노력으로<br>성장하는 사람</h1>
+        <p class="hero-copy">자신감과 성실함, 끈기를 바탕으로 경험 속에서 배우고 꾸준히 발전해 나갑니다.</p>
+        <div class="hero-bottom" aria-label="나의 강점">
+          <span class="pill">자신감</span>
+          <span class="pill">성실함</span>
+          <span class="pill">끈기</span>
+        </div>
+      </section>
+
+      <section id="strengths">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">MY STRENGTHS</div>
+            <h2>나의 강점</h2>
+          </div>
+        </div>
+        <div class="strength-grid">
+          <article class="strength"><span class="strength-num">01</span><h3>자신감</h3></article>
+          <article class="strength"><span class="strength-num">02</span><h3>성실함</h3></article>
+          <article class="strength"><span class="strength-num">03</span><h3>끈기</h3></article>
+        </div>
+      </section>
+
+      <section id="experience">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">MY EXPERIENCES</div>
+            <h2>주요 경험</h2>
+          </div>
+        </div>
+        <div class="experience-list">
+          <article class="experience">
+            <div class="experience-icon" aria-hidden="true">⚽</div>
+            <div>
+              <h3>축구대회 참가</h3>
+              <p>더 좋은 실력을 갖추기 위해 꾸준히 노력해야겠다고 느꼈습니다.</p>
+            </div>
+          </article>
+          <article class="experience">
+            <div class="experience-icon" aria-hidden="true">⌁</div>
+            <div>
+              <h3>공작물 가공 실습</h3>
+              <p>작업 중 위험 요소가 있기 때문에 집중력과 안전의식이 중요하다는 것을 배웠습니다.</p>
+            </div>
+          </article>
+          <article class="experience">
+            <div class="experience-icon" aria-hidden="true">✓</div>
+            <div>
+              <h3>자격증 방과후활동</h3>
+              <p>자기계발과 자격증 취득을 위해 노력했습니다.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="goal">
+        <div class="goal">
+          <div>
+            <div class="section-kicker">MY GOAL</div>
+            <h2>꾸준한 자기계발을 통해<br>계속 성장하기</h2>
+          </div>
+          <div class="goal-mark" aria-hidden="true">↗</div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>끊임없는 노력으로 성장하는 사람</footer>
+  <script>
+    // 메뉴 선택 시 해당 영역으로 부드럽게 이동합니다.
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', event => {
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) {
+          event.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>

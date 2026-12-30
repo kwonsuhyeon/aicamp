@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>끝까지 파고들어 해결책을 찾는, 꾸준히 성장하는 엔지니어</title>
+  <style>
+    :root {
+      --bg-main: #0b0f19;
+      --bg-card: #131a2b;
+      --bg-card-hover: #1a243b;
+      --bg-header: rgba(11, 15, 25, 0.92);
+      --border-color: #24304d;
+      --grid-line: rgba(36, 48, 77, 0.22);
+      --text-main: #f1f5f9;
+      --text-sub: #cbd5e1;
+      --accent: #00e5ff;
+      --accent-soft: rgba(0, 229, 255, 0.14);
+      --accent-soft-hover: rgba(0, 229, 255, 0.24);
+      --accent-glow: rgba(0, 229, 255, 0.28);
+      --accent-secondary: #38bdf8;
+      --btn-primary-text: #06101c;
+      --max-width: 1080px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 18px; }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-size: 1.08rem;
+      line-height: 1.8;
+      background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 40px 40px;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      background: var(--bg-header);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      position: relative;
+    }
+
+    .logo {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--text-main);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .logo-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .nav-right { display: flex; align-items: center; gap: 1.25rem; }
+    .nav-links { display: flex; list-style: none; gap: 1.75rem; }
+
+    .nav-links a {
+      color: var(--text-sub);
+      text-decoration: none;
+      font-size: 1.02rem;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible { color: var(--accent); }
+
+    .color-picker-wrap { position: relative; }
+
+    .color-btn {
+      padding: 0.52rem 1.05rem;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .color-btn:hover {
+      background: var(--accent-soft-hover);
+      box-shadow: 0 0 16px var(--accent-glow);
+      transform: translateY(-1px);
+    }
+
+    .color-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 0.6rem);
+      right: 0;
+      width: 255px;
+      max-height: 75vh;
+      overflow-y: auto;
+      padding: 0.8rem;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
+      z-index: 200;
+    }
+
+    .color-menu.open { display: block; }
+    .color-menu-title { font-size: 0.86rem; font-weight: 700; color: var(--text-sub); margin-bottom: 0.55rem; }
+    .color-group-label { font-size: 0.8rem; font-weight: 700; color: var(--text-sub); opacity: 0.85; margin: 0.6rem 0 0.25rem; padding-left: 0.35rem; }
+    .color-group-label:first-of-type { margin-top: 0; }
+    .color-options { display: flex; flex-direction: column; gap: 0.25rem; }
+
+    .color-option {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      width: 100%;
+      padding: 0.5rem 0.65rem;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-main);
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .color-option:hover { background: var(--bg-card-hover); border-color: var(--border-color); }
+    .color-option.active { border-color: var(--accent); background: var(--accent-soft); }
+
+    .swatch {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1px solid rgba(128, 128, 128, 0.45);
+      flex-shrink: 0;
+    }
+
+    .menu-btn {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 0.5rem 0.7rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    main { max-width: var(--max-width); margin: 0 auto; padding: 0 1.5rem; }
+    section { padding: 5.5rem 0; scroll-margin-top: 84px; }
+
+    .hero { min-height: 82vh; display: flex; align-items: center; padding-top: 7rem; }
+    .hero-grid { width: 100%; display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 3rem; align-items: center; }
+
+    .hero-kicker {
+      display: inline-block;
+      padding: 0.42rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.96rem;
+      font-weight: 700;
+      margin-bottom: 1.35rem;
+    }
+
+    .hero h1 { font-size: clamp(2.45rem, 4.9vw, 3.85rem); font-weight: 800; line-height: 1.28; word-break: keep-all; margin-bottom: 2.1rem; }
+    .hero h1 .accent-text { color: var(--accent); text-shadow: 0 0 24px var(--accent-glow); }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.95rem 1.85rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1.06rem;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-primary { background: var(--accent); color: var(--btn-primary-text); box-shadow: 0 0 20px var(--accent-glow); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 28px var(--accent-glow); }
+    .btn-secondary { border: 1px solid var(--border-color); color: var(--text-main); background: var(--bg-card); }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+    .hero-visual { display: flex; justify-content: center; align-items: center; }
+
+    .visual-box {
+      width: 260px;
+      height: 260px;
+      border-radius: 24px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.22), inset 0 0 28px var(--accent-glow);
+    }
+
+    .lathe-icon { width: 184px; height: 184px; color: var(--accent); filter: drop-shadow(0 0 12px var(--accent-glow)); }
+    .chuck-spin { transform-origin: 96px 110px; animation: chuck-rotate 14s linear infinite; }
+
+    @keyframes chuck-rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .chuck-spin { animation: none; }
+    }
+
+    .section-header { margin-bottom: 2.25rem; }
+    .section-label { display: block; font-size: 0.96rem; font-weight: 700; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 0.4rem; }
+    .section-title { font-size: clamp(2rem, 3.6vw, 2.65rem); font-weight: 800; }
+    .card-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.75rem; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 2.25rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+      opacity: 0.85;
+    }
+
+    .card:hover { transform: translateY(-5px); border-color: var(--accent); background: var(--bg-card-hover); }
+
+    .icon-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.35rem;
+    }
+
+    .card-tag { display: block; font-size: 0.94rem; font-weight: 700; color: var(--accent); margin-bottom: 0.35rem; }
+    .card h3 { font-size: 1.6rem; font-weight: 700; margin-bottom: 0.8rem; }
+    .card p { color: var(--text-sub); font-size: 1.15rem; word-break: keep-all; }
+
+    .goal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 2.35rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .goal-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+    }
+
+    .goal-list { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.35rem; }
+    .goal-item { padding: 1.45rem 1.55rem; border-radius: 12px; background: var(--bg-card-hover); border: 1px solid var(--border-color); }
+    .goal-item strong { display: block; color: var(--accent); font-size: 1.08rem; margin-bottom: 0.45rem; }
+    .goal-item span { color: var(--text-sub); font-size: 1.14rem; word-break: keep-all; }
+
+    footer {
+      border-top: 1px solid var(--border-color);
+      padding: 2.4rem 1.5rem;
+      text-align: center;
+      color: var(--text-sub);
+      font-size: 1.06rem;
+      margin-top: 2.5rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero-actions { justify-content: center; }
+      .visual-box { width: 204px; height: 204px; }
+      .lathe-icon { width: 144px; height: 144px; }
+      .card-grid, .goal-list { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      html { font-size: 17px; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        gap: 0;
+        background: var(--bg-card);
+        border-bottom: 1px solid var(--border-color);
+      }
+      .nav-links.active { display: flex; }
+      .nav-links li a { display: block; padding: 1.05rem 1.5rem; border-top: 1px solid var(--border-color); }
+      .menu-btn { display: inline-flex; align-items: center; justify-content: center; }
+      section { padding: 4rem 0; }
+      .card, .goal-box { padding: 1.75rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="#top" class="logo">
+        <span class="logo-dot"></span>
+        <span>ENGINEER</span>
+      </a>
+      <div class="nav-right">
+        <div class="color-picker-wrap">
+          <button class="color-btn" id="colorBtn" type="button" aria-expanded="false" aria-controls="colorMenu">색 바꾸기</button>
+          <div class="color-menu" id="colorMenu" role="menu">
+            <div class="color-menu-title">배경색 선택</div>
+            <div class="color-group-label">다크 톤</div>
+            <div class="color-options">
+              <button class="color-option active" type="button" data-theme="navy"><span class="swatch" style="background:#0b0f19;"></span><span>다크 네이비</span></button>
+              <button class="color-option" type="button" data-theme="slate"><span class="swatch" style="background:#111827;"></span><span>차콜 슬레이트</span></button>
+              <button class="color-option" type="button" data-theme="dark-blue"><span class="swatch" style="background:#0c2340;"></span><span>딥 파란색</span></button>
+              <button class="color-option" type="button" data-theme="dark-green"><span class="swatch" style="background:#0a261b;"></span><span>딥 초록색</span></button>
+              <button class="color-option" type="button" data-theme="purple"><span class="swatch" style="background:#1b192c;"></span><span>딥 퍼플 그레이</span></button>
+            </div>
+            <div class="color-group-label">라이트 · 컬러 톤</div>
+            <div class="color-options">
+              <button class="color-option" type="button" data-theme="white"><span class="swatch" style="background:#ffffff;"></span><span>흰색</span></button>
+              <button class="color-option" type="button" data-theme="blue"><span class="swatch" style="background:#e6f2ff;"></span><span>파란색</span></button>
+              <button class="color-option" type="button" data-theme="green"><span class="swatch" style="background:#e6f7ee;"></span><span>초록색</span></button>
+              <button class="color-option" type="button" data-theme="amber"><span class="swatch" style="background:#fff6e0;"></span><span>웜 아이보리</span></button>
+              <button class="color-option" type="button" data-theme="rose"><span class="swatch" style="background:#fff0f4;"></span><span>소프트 로즈</span></button>
+            </div>
+          </div>
+        </div>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#top">처음으로</a></li>
+          <li><a href="#about">자기소개</a></li>
+          <li><a href="#experience">주요 경험</a></li>
+          <li><a href="#goal">목표</a></li>
+        </ul>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navLinks">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <span class="hero-kicker">핵심 강점 · 주요 경험</span>
+          <h1>끝까지 파고들어<br /><span class="accent-text">해결책을 찾는,</span><br />꾸준히 성장하는 엔지니어</h1>
+          <div class="hero-actions">
+            <a href="#about" class="btn btn-primary">자기소개 보기</a>
+            <a href="#experience" class="btn btn-secondary">주요 경험 보기</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="visual-box">
+            <svg class="lathe-icon" viewBox="0 0 220 220" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="110" x2="202" y2="110" stroke-dasharray="12 6 3 6" opacity="0.45" />
+              <g class="chuck-spin">
+                <circle cx="96" cy="110" r="56" />
+                <circle cx="96" cy="110" r="24" fill="currentColor" fill-opacity="0.14" />
+                <rect x="86" y="42" width="20" height="22" rx="3" fill="currentColor" fill-opacity="0.22" />
+                <rect x="140" y="130" width="20" height="22" rx="3" transform="rotate(120 150 141)" fill="currentColor" fill-opacity="0.22" />
+                <rect x="32" y="130" width="20" height="22" rx="3" transform="rotate(-120 42 141)" fill="currentColor" fill-opacity="0.22" />
+              </g>
+              <path d="M150 168 L178 134 L196 146 L168 182 Z" fill="currentColor" fill-opacity="0.16" />
+              <line x1="150" y1="168" x2="132" y2="152" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-header">
+        <span class="section-label">ABOUT</span>
+        <h2 class="section-title">자기소개</h2>
+      </div>
+      <div class="card-grid">
+        <article class="card">
+          <div class="icon-badge" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+          </div>
+          <span class="card-tag">핵심 강점 1</span>
+          <h3>꾸준함</h3>
+          <p>온수온돌기능사, 선반기능사 등 자격증을 취득하기 위해 실기를 반복 연습하며 실력을 쌓아 왔습니다.</p>
+        </article>
+        <article class="card">
+          <div class="icon-badge" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"></path></svg>
+          </div>
+          <span class="card-tag">핵심 강점 2</span>
+          <h3>문제 해결력</h3>
+          <p>기능사 실기 준비 중 발생하는 오차와 막히는 지점을 넘기지 않고, 원인을 직접 분석·수정해 완성도를 높여 왔습니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="section-header">
+        <span class="section-label">EXPERIENCE</span>
+        <h2 class="section-title">주요 경험</h2>
+      </div>
+      <div class="card-grid">
+        <article class="card">
+          <div class="icon-badge" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+          </div>
+          <span class="card-tag">주요 경험 1</span>
+          <h3>가공 실습</h3>
+          <p>장비를 직접 운용하며 제작 과정에서 발생한 문제와 치수 오차를 분석·해결한 경험</p>
+        </article>
+        <article class="card">
+          <div class="icon-badge" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path></svg>
+          </div>
+          <span class="card-tag">주요 경험 2</span>
+          <h3>기능사 자격증 준비</h3>
+          <p>이론과 실기 과정을 꾸준히 준비하고, 어려운 문제를 분석하며 돌파한 경험</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="goal">
+      <div class="section-header">
+        <span class="section-label">GOAL</span>
+        <h2 class="section-title">앞으로의 나의 목표</h2>
+      </div>
+      <div class="goal-box">
+        <ul class="goal-list">
+          <li class="goal-item">
+            <strong>단기 목표</strong>
+            <span>설비보전기능사 취득 · 전산응용기계제도기능사 취득</span>
+          </li>
+          <li class="goal-item">
+            <strong>장기 목표</strong>
+            <span>설계부터 가공·제어까지 원인을 끝까지 파고들어 해결하는 현장 엔지니어로 성장하기</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>끝까지 파고들어 해결책을 찾는, 꾸준히 성장하는 엔지니어</p>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    const colorBtn = document.getElementById('colorBtn');
+    const colorMenu = document.getElementById('colorMenu');
+    const colorOptions = colorMenu.querySelectorAll('.color-option');
+
+    const themes = {
+      navy: { '--bg-main': '#0b0f19', '--bg-card': '#131a2b', '--bg-card-hover': '#1a243b', '--bg-header': 'rgba(11, 15, 25, 0.92)', '--border-color': '#24304d', '--grid-line': 'rgba(36, 48, 77, 0.22)', '--text-main': '#f1f5f9', '--text-sub': '#cbd5e1', '--accent': '#00e5ff', '--accent-soft': 'rgba(0, 229, 255, 0.14)', '--accent-soft-hover': 'rgba(0, 229, 255, 0.24)', '--accent-glow': 'rgba(0, 229, 255, 0.28)', '--accent-secondary': '#38bdf8', '--btn-primary-text': '#06101c' },
+      slate: { '--bg-main': '#111827', '--bg-card': '#1f2937', '--bg-card-hover': '#293548', '--bg-header': 'rgba(17, 24, 39, 0.92)', '--border-color': '#374151', '--grid-line': 'rgba(148, 163, 184, 0.14)', '--text-main': '#f9fafb', '--text-sub': '#d1d5db', '--accent': '#38bdf8', '--accent-soft': 'rgba(56, 189, 248, 0.14)', '--accent-soft-hover': 'rgba(56, 189, 248, 0.24)', '--accent-glow': 'rgba(56, 189, 248, 0.28)', '--accent-secondary': '#818cf8', '--btn-primary-text': '#08131e' },
+      'dark-blue': { '--bg-main': '#0c2340', '--bg-card': '#133259', '--bg-card-hover': '#1a4170', '--bg-header': 'rgba(12, 35, 64, 0.92)', '--border-color': '#265285', '--grid-line': 'rgba(125, 211, 252, 0.14)', '--text-main': '#f0f9ff', '--text-sub': '#bae6fd', '--accent': '#7dd3fc', '--accent-soft': 'rgba(125, 211, 252, 0.14)', '--accent-soft-hover': 'rgba(125, 211, 252, 0.24)', '--accent-glow': 'rgba(125, 211, 252, 0.28)', '--accent-secondary': '#38bdf8', '--btn-primary-text': '#06182c' },
+      'dark-green': { '--bg-main': '#0a261b', '--bg-card': '#113829', '--bg-card-hover': '#184b38', '--bg-header': 'rgba(10, 38, 27, 0.92)', '--border-color': '#235e48', '--grid-line': 'rgba(110, 231, 183, 0.14)', '--text-main': '#ecfdf5', '--text-sub': '#a7f3d0', '--accent': '#34d399', '--accent-soft': 'rgba(52, 211, 153, 0.14)', '--accent-soft-hover': 'rgba(52, 211, 153, 0.24)', '--accent-glow': 'rgba(52, 211, 153, 0.28)', '--accent-secondary': '#6ee7b7', '--btn-primary-text': '#052218' },
+      purple: { '--bg-main': '#1b192c', '--bg-card': '#26233d', '--bg-card-hover': '#312d4e', '--bg-header': 'rgba(27, 25, 44, 0.92)', '--border-color': '#3f3b61', '--grid-line': 'rgba(196, 181, 253, 0.14)', '--text-main': '#f5f3ff', '--text-sub': '#ddd6fe', '--accent': '#c084fc', '--accent-soft': 'rgba(192, 132, 252, 0.14)', '--accent-soft-hover': 'rgba(192, 132, 252, 0.24)', '--accent-glow': 'rgba(192, 132, 252, 0.28)', '--accent-secondary': '#f472b6', '--btn-primary-text': '#180a29' },
+      white: { '--bg-main': '#ffffff', '--bg-card': '#f8fafc', '--bg-card-hover': '#f1f5f9', '--bg-header': 'rgba(255, 255, 255, 0.92)', '--border-color': '#cbd5e1', '--grid-line': 'rgba(15, 23, 42, 0.08)', '--text-main': '#0f172a', '--text-sub': '#334155', '--accent': '#0284c7', '--accent-soft': 'rgba(2, 132, 199, 0.12)', '--accent-soft-hover': 'rgba(2, 132, 199, 0.22)', '--accent-glow': 'rgba(2, 132, 199, 0.2)', '--accent-secondary': '#0ea5e9', '--btn-primary-text': '#ffffff' },
+      blue: { '--bg-main': '#e6f2ff', '--bg-card': '#f4f9ff', '--bg-card-hover': '#ffffff', '--bg-header': 'rgba(230, 242, 255, 0.92)', '--border-color': '#93c5fd', '--grid-line': 'rgba(30, 64, 175, 0.1)', '--text-main': '#0f172a', '--text-sub': '#1e3a8a', '--accent': '#1d4ed8', '--accent-soft': 'rgba(29, 78, 216, 0.12)', '--accent-soft-hover': 'rgba(29, 78, 216, 0.22)', '--accent-glow': 'rgba(29, 78, 216, 0.2)', '--accent-secondary': '#0284c7', '--btn-primary-text': '#ffffff' },
+      green: { '--bg-main': '#e6f7ee', '--bg-card': '#f3fcf7', '--bg-card-hover': '#ffffff', '--bg-header': 'rgba(230, 247, 238, 0.92)', '--border-color': '#86efac', '--grid-line': 'rgba(22, 101, 52, 0.1)', '--text-main': '#052e16', '--text-sub': '#166534', '--accent': '#15803d', '--accent-soft': 'rgba(21, 128, 61, 0.12)', '--accent-soft-hover': 'rgba(21, 128, 61, 0.22)', '--accent-glow': 'rgba(21, 128, 61, 0.2)', '--accent-secondary': '#0d9488', '--btn-primary-text': '#ffffff' },
+      amber: { '--bg-main': '#fff6e0', '--bg-card': '#fffbf2', '--bg-card-hover': '#ffffff', '--bg-header': 'rgba(255, 246, 224, 0.92)', '--border-color': '#fcd34d', '--grid-line': 'rgba(146, 64, 14, 0.09)', '--text-main': '#291d06', '--text-sub': '#78350f', '--accent': '#b45309', '--accent-soft': 'rgba(180, 83, 9, 0.12)', '--accent-soft-hover': 'rgba(180, 83, 9, 0.22)', '--accent-glow': 'rgba(180, 83, 9, 0.2)', '--accent-secondary': '#d97706', '--btn-primary-text': '#ffffff' },
+      rose: { '--bg-main': '#fff0f4', '--bg-card': '#fff8fa', '--bg-card-hover': '#ffffff', '--bg-header': 'rgba(255, 240, 244, 0.92)', '--border-color': '#f9a8d4', '--grid-line': 'rgba(157, 23, 77, 0.09)', '--text-main': '#2d0b1a', '--text-sub': '#831843', '--accent': '#be185d', '--accent-soft': 'rgba(190, 24, 93, 0.12)', '--accent-soft-hover': 'rgba(190, 24, 93, 0.22)', '--accent-glow': 'rgba(190, 24, 93, 0.2)', '--accent-secondary': '#db2777', '--btn-primary-text': '#ffffff' }
+    };
+
+    function closeColorMenu() {
+      colorMenu.classList.remove('open');
+      colorBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    function closeNavMenu() {
+      navLinks.classList.remove('active');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    function applyTheme(themeKey) {
+      const palette = themes[themeKey];
+      if (!palette) return;
+      Object.entries(palette).forEach(([prop, value]) => {
+        document.documentElement.style.setProperty(prop, value);
+      });
+      colorOptions.forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.theme === themeKey);
+      });
+      try { localStorage.setItem('portfolio-theme', themeKey); } catch (_) {}
+    }
+
+    menuBtn.addEventListener('click', () => {
+      closeColorMenu();
+      const isOpen = navLinks.classList.toggle('active');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    navLinks.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeNavMenu));
+
+    colorBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeNavMenu();
+      const isOpen = colorMenu.classList.toggle('open');
+      colorBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    colorOptions.forEach((option) => {
+      option.addEventListener('click', () => {
+        applyTheme(option.dataset.theme);
+        closeColorMenu();
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!colorMenu.contains(e.target) && e.target !== colorBtn) closeColorMenu();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeColorMenu();
+        closeNavMenu();
+      }
+    });
+
+    try {
+      const savedTheme = localStorage.getItem('portfolio-theme');
+      if (savedTheme && themes[savedTheme]) applyTheme(savedTheme);
+    } catch (_) {}
+  </script>
+</body>
+</html>
