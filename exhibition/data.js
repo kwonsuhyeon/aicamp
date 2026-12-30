@@ -4,7 +4,7 @@
  *   { id: "hong-gildong", name: "홍길동", url: "https://....netlify.app", shot: "shots/hong-gildong.webp" }
  *   - id        : 영문 소문자와 - 만. 팀의 members 에서 이 값으로 가리킨다.
  *   - studentNo : 동명이인일 때만 적는다. 이름 옆에 작게 표시된다.
- *   - url       : 자기소개 웹앱 주소. 비워 두면("") 빈 액자와 이름만 나온다.
+ *   - url       : 자기소개 웹앱 주소. Netlify 계정이 정지된 학생은 works/<id>.html 로 올린다(manualShot: true 함께). 비워 두면("") 빈 액자와 이름만 나온다.
  *   - shot      : 첫 화면 캡처 파일. tools/capture.py 가 shots/<id>.webp 로 만든다.
  *   - manualShot: true 이면 capture.py 가 그 학생의 캡처를 덮어쓰지 않는다.
  *
@@ -65,7 +65,7 @@ const TEAMS = [
 const STUDENTS_2 = [
   { id: "kim-taeuk", name: "김태욱", url: "https://strong-heliotrope-909d06.netlify.app", shot: "shots/kim-taeuk.webp" },
   { id: "kim-byeol", name: "김별", url: "https://resplendent-douhua-5283bd.netlify.app", shot: "shots/kim-byeol.webp" },
-  { id: "park-junpyo", name: "박준표", url: "https://enchanting-malabi-2572f6.netlify.app", shot: "shots/park-junpyo.webp" },
+  { id: "park-junpyo", name: "박준표", url: "works/park-junpyo.html", shot: "shots/park-junpyo.webp", manualShot: true },
   { id: "kim-seon-gyun", name: "김선균", url: "https://sprightly-frangollo-684272.netlify.app", shot: "shots/kim-seon-gyun.webp" },
   { id: "song-eunsu", name: "송은수", url: "https://precious-croissant-370231.netlify.app", shot: "shots/song-eunsu.webp" },
   { id: "choi-mingi", name: "최민기", url: "https://melodic-douhua-57cbd2.netlify.app", shot: "shots/choi-mingi.webp" },

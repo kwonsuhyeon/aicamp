@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f7fb">
+<title>책임감과 성실함으로 만드는 성장</title>
+<style>
+:root{--ink:#17243a;--muted:#65748b;--blue:#315fba;--line:#e3e9f2;--paper:#fff;--bg:#f5f7fb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Malgun Gothic",sans-serif;line-height:1.7}
+header{position:sticky;top:0;z-index:5;background:#f5f7fbeb;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav{width:min(1000px,calc(100% - 40px));margin:auto;min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-weight:800;color:var(--blue);letter-spacing:.06em;white-space:nowrap}
+.links{display:flex;gap:8px;flex-wrap:wrap}
+.links a{padding:7px 11px;border-radius:999px;text-decoration:none;color:var(--muted);font-size:.88rem}
+.links a:hover,.links a.active{background:#e9f0ff;color:var(--blue)}
+.page{min-height:calc(100vh - 66px);display:flex;align-items:center;padding:64px 20px;scroll-snap-align:start}
+.inner{width:min(940px,100%);margin:auto}
+.index{font-size:.8rem;font-weight:800;letter-spacing:.15em;color:var(--blue)}
+h1{font-size:clamp(2.5rem,7vw,5rem);line-height:1.15;letter-spacing:-.06em;margin:18px 0}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.05em;margin:8px 0 12px}
+.sub{color:var(--muted);margin:0 0 26px}
+h3{font-size:1.15rem;margin:0 0 9px}
+.lead{font-size:clamp(1rem,2vw,1.2rem);color:var(--muted);max-width:650px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:26px}
+.strengths{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.strength{padding:23px}
+.strength .tag{display:inline-block;color:var(--blue);background:#edf3ff;border-radius:99px;padding:5px 12px;font-size:.82rem;font-weight:800;margin-bottom:13px}
+.strength p{font-size:.94rem;color:var(--muted);margin:0}
+.proof{border-top:1px solid var(--line);padding-top:12px;margin-top:15px;color:#34445d;font-size:.88rem}
+.proof b{color:var(--blue)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.exp{height:100%;padding:27px}
+.exp .no{color:var(--blue);font-size:.78rem;font-weight:800;letter-spacing:.12em;margin-bottom:12px}
+.exp p{margin:0;color:var(--muted)}
+.point{border-top:1px solid var(--line);margin-top:17px;padding-top:13px;font-size:.92rem;color:#34445d}
+.point b{color:var(--blue)}
+.goal{display:flex;justify-content:space-between;align-items:center;gap:24px}
+.goal p{margin:8px 0 0;color:var(--muted);max-width:650px}
+.steps{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+.steps span{background:#edf3ff;color:#2b56a4;padding:7px 12px;border-radius:9px;font-size:.88rem;font-weight:700}
+.mark{flex:none;width:78px;height:78px;border-radius:22px;background:#edf3ff;color:var(--blue);display:grid;place-items:center;font-weight:900;font-size:1.35rem}
+.hint{margin-top:26px;color:#8a96a8;font-size:.85rem}
+footer{padding:24px;text-align:center;color:#8a96a8;font-size:.82rem}
+@media(max-width:760px){.strengths{grid-template-columns:1fr}.strength{padding:21px}}
+@media(max-width:650px){
+ nav{width:calc(100% - 28px);min-height:60px;align-items:flex-start;padding:12px 0;flex-direction:column;gap:5px}
+ .links{gap:2px}.links a{font-size:.8rem;padding:5px 9px}
+ .page{min-height:calc(100svh - 90px);padding:46px 18px}
+ .card{padding:22px;border-radius:16px}
+ .grid{grid-template-columns:1fr}
+ .goal{align-items:flex-start}.mark{width:56px;height:56px;border-radius:16px}
+}
+</style>
+</head>
+<body>
+<header>
+<nav aria-label="페이지 메뉴">
+ <div class="brand">MY PROFILE</div>
+ <div class="links">
+  <a href="#page1" class="active">01 소개</a>
+  <a href="#page2">02 강점</a>
+  <a href="#page3">03 경험</a>
+  <a href="#page4">04 목표</a>
+ </div>
+</nav>
+</header>
+<main>
+<section class="page" id="page1">
+ <div class="inner">
+  <div class="index">PAGE 01 · PROFILE</div>
+  <h1>책임감과 성실함으로<br>만드는 성장</h1>
+  <p class="lead">배움의 과정에서 꾸준히 노력하고, 꼼꼼하게 준비하며, 새로운 분야에도 망설이지 않고 도전합니다.</p>
+  <div class="hint">나의 경험과 목표를 소개합니다 · 4개 페이지</div>
+ </div>
+</section>
+
+<section class="page" id="page2">
+ <div class="inner">
+  <div class="index">PAGE 02 · ABOUT ME</div>
+  <h2>나의 강점과 경험</h2>
+  <p class="sub">제가 가진 강점은 말뿐인 장점이 아니라, 실제 경험을 통해 키워 왔습니다.</p>
+  <div class="strengths">
+   <article class="card strength">
+    <div class="tag">01 · 성실함</div>
+    <h3>꾸준히 노력하는 자세</h3>
+    <p>자동화설비기능사 필기시험을 준비하며 어려운 전공 내용도 포기하지 않고 반복해서 공부했습니다.</p>
+    <div class="proof"><b>경험 근거</b><br>교재 두 권으로 학습을 이어 간 끝에 필기시험에 합격했습니다.</div>
+   </article>
+   <article class="card strength">
+    <div class="tag">02 · 꼼꼼함</div>
+    <h3>부족한 부분을 확인하는 습관</h3>
+    <p>문제를 푼 뒤 틀린 내용을 그냥 넘기지 않고, 오답노트에 정리해 다시 확인했습니다.</p>
+    <div class="proof"><b>경험 근거</b><br>오답을 반복해서 점검하며 부족한 부분을 보완했습니다.</div>
+   </article>
+   <article class="card strength">
+    <div class="tag">03 · 도전정신</div>
+    <h3>새로운 배움에 도전</h3>
+    <p>익숙한 분야에만 머무르지 않고 새로운 지식을 배우기 위해 반도체 방과후 프로그램에 참여했습니다.</p>
+    <div class="proof"><b>경험 근거</b><br>낯선 분야를 경험하며 지식과 배움의 폭을 넓혔습니다.</div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="page" id="page3">
+ <div class="inner">
+  <div class="index">PAGE 03 · EXPERIENCE</div>
+  <h2>주요 경험</h2>
+  <p class="sub">도전하고 노력했던 과정을 통해 배운 점을 정리했습니다.</p>
+  <div class="grid">
+   <article class="card exp">
+    <div class="no">EXPERIENCE 01</div>
+    <h3>승강기기능사 자격증 취득</h3>
+    <p>승강기기능사 자격증을 취득하는 과정에서 제어반 배선 작업을 하고 와이어로프를 직접 만들어 보았습니다. 실습을 통해 승강기 설비의 구성과 작업 과정을 익히며 전공 지식을 실제 기술로 연결해 보았습니다.</p>
+    <div class="point"><b>경험</b> · 제어반 배선 및 와이어로프 제작<br><b>성과</b> · 승강기기능사 자격증 취득</div>
+   </article>
+   <article class="card exp">
+    <div class="no">EXPERIENCE 02</div>
+    <h3>아르고 코딩 드론 동아리 활동</h3>
+    <p>아르고 코딩 드론 동아리에서 활동하며 학교 축제 때 부스를 열었습니다. 동아리 활동을 학교 구성원들과 나누고 축제에 참여하는 경험을 쌓았습니다.</p>
+    <div class="point"><b>경험</b> · 학교 축제 동아리 부스 운영<br><b>배운 점</b> · 함께 준비하고 활동을 나누는 경험</div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="page" id="page4">
+ <div class="inner">
+  <div class="index">PAGE 04 · MY GOAL</div>
+  <h2>앞으로의 목표</h2>
+  <div class="card goal">
+   <div>
+    <h3>한국철도공사 취업</h3>
+    <p>한국철도공사 취업이라는 목표를 이루기 위해 철도 안전 관련 지식을 꾸준히 쌓고, 필요한 자격증도 차근차근 준비하겠습니다.</p>
+    <div class="steps"><span>철도 안전 지식 학습</span><span>한국사 자격증</span><span>컴퓨터활용능력 자격증</span></div>
+   </div>
+   <div class="mark" aria-hidden="true">GO</div>
+  </div>
+  <div class="hint">성실함과 꼼꼼함, 도전정신을 바탕으로 목표에 한 걸음씩 다가가겠습니다.</div>
+ </div>
+</section>
+</main>
+<footer>MY PROFILE</footer>
+<script>
+const links=[...document.querySelectorAll('.links a')];
+const pages=[...document.querySelectorAll('.page')];
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting) links.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+entry.target.id));
+ });
+},{threshold:.5});
+pages.forEach(page=>observer.observe(page));
+</script>
+</body>
+</html>
