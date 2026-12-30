@@ -74,6 +74,8 @@ const STUDENTS_2 = [
   { id: "lee-seungmin", name: "이승민", url: "https://benevolent-jalebi-ee9db3.netlify.app", shot: "shots/lee-seungmin.webp" },
   { id: "ryu-jaemin", name: "류재민", url: "https://voluble-kataifi-840cb8.netlify.app", shot: "shots/ryu-jaemin.webp" },
   { id: "kim-gisu", name: "김기수", url: "https://coruscating-dragon-0d0c56.netlify.app", shot: "shots/kim-gisu.webp" },
+  { id: "kwon-mingyeol", name: "권민결", url: "https://transcendent-truffle-64b5bf.netlify.app", shot: "shots/kwon-mingyeol.webp" },
+  { id: "bang-seonghun", name: "방성훈", url: "https://silver-sable-c6cc03.netlify.app", shot: "shots/bang-seonghun.webp" },
 ];
 
 const TEAMS_2 = [
